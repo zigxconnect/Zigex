@@ -26,6 +26,7 @@ const WIRE = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' 
  * lights strung across homes and shops in December. On load they switch on
  * one by one, left to right, then a slow glow travels along the wire.
  * Pure CSS: no canvas, no images. Under "reduce motion" they are simply lit.
+ * Smaller on phones, where content starts closer to the header.
  * Decorative only: hidden from screen readers and never in the way of a tap.
  */
 export function FestiveLights() {
@@ -35,7 +36,7 @@ export function FestiveLights() {
   return (
     <div
       aria-hidden="true"
-      className="festive-lights pointer-events-none absolute inset-x-0 top-full h-6 overflow-hidden"
+      className="festive-lights pointer-events-none absolute inset-x-0 top-full h-4 overflow-hidden [background-size:30px_8px] sm:h-6 sm:[background-size:30px_12px]"
       style={{ backgroundImage: WIRE, backgroundRepeat: "repeat-x", backgroundPosition: `${SPACING / 2}px -1px` }}
     >
       <div className="flex">
@@ -44,10 +45,10 @@ export function FestiveLights() {
           return (
             <span key={i} className="flex shrink-0 flex-col items-center" style={{ width: SPACING }}>
               {/* Socket */}
-              <span className="mt-[9px] block h-[3px] w-[4px] rounded-[1px] bg-[#0B1B3F]/60" />
+              <span className="mt-[5px] block h-[2px] w-[3px] rounded-[1px] bg-[#0B1B3F]/60 sm:mt-[9px] sm:h-[3px] sm:w-[4px]" />
               {/* Glass, with a small highlight so it reads as a bulb, not a dot */}
               <span
-                className="festive-bulb block h-[10px] w-[7px] rounded-b-full rounded-t-[3px]"
+                className="festive-bulb block h-[7px] w-[5px] rounded-b-full rounded-t-[2px] sm:h-[10px] sm:w-[7px] sm:rounded-t-[3px]"
                 style={
                   {
                     backgroundColor: color,
