@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { landingButton, landingContainer } from "@/components/sections/landing/landing-ui";
+import { FestiveLights, FestiveLogo } from "@/components/festive/Festive";
 
 /**
  * The one header signed-out visitors see, on the landing page and on /feed,
@@ -40,7 +41,9 @@ export function SiteHeader() {
           href="/"
           className="flex items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155DFC]"
         >
-          <img src="/brand/logo.png" alt="" width={32} height={32} className="h-8 w-8 object-contain" />
+          <FestiveLogo>
+            <img src="/brand/logo.png" alt="" width={32} height={32} className="h-8 w-8 object-contain" />
+          </FestiveLogo>
           <span className="font-heading text-xl font-bold tracking-tight text-[#0B1B3F]">Zigex</span>
         </Link>
 
@@ -83,6 +86,9 @@ export function SiteHeader() {
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
+
+      {/* December only: lights strung along the bottom edge (hidden while the menu is open). */}
+      {!menuOpen && <FestiveLights />}
 
       {menuOpen && (
         <div id="site-mobile-menu" className="border-t border-[#DCE5F5] bg-white md:hidden">

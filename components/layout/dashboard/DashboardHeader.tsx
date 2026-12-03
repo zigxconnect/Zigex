@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Menu, Search } from "lucide-react";
 import { NotificationDropdown } from "./NotificationDropdown";
 import { ProfileDropdown } from "./ProfileDropdown";
+import { FestiveLights, FestiveLogo } from "@/components/festive/Festive";
 
 interface DashboardHeaderProps {
   user?: any;
@@ -48,7 +49,8 @@ export const DashboardHeader = ({ user, onMenuClick }: DashboardHeaderProps) => 
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#DCE5F5] bg-white/90 backdrop-blur lg:pl-64">
-      <div className="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="relative flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
+        <FestiveLights />
         <button
           type="button"
           onClick={onMenuClick}
@@ -58,7 +60,9 @@ export const DashboardHeader = ({ user, onMenuClick }: DashboardHeaderProps) => 
           <Menu className="h-5 w-5" />
         </button>
         <Link href="/feed" className="flex items-center gap-2 lg:hidden" aria-label="Zigex home">
-          <img src="/brand/logo.png" alt="" width={28} height={28} className="h-7 w-7 object-contain" />
+          <FestiveLogo>
+            <img src="/brand/logo.png" alt="" width={28} height={28} className="h-7 w-7 object-contain" />
+          </FestiveLogo>
           <span className="font-heading text-lg font-bold tracking-tight text-[#0B1B3F]">Zigex</span>
         </Link>
 

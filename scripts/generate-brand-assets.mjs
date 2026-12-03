@@ -4,7 +4,7 @@
 //   node scripts/generate-brand-assets.mjs
 //
 // Writes:
-//   public/icons/icon-{48,96,192,512}.png   standard icons (rounded tile)
+//   public/icons/icon-{32,48,96,192,512}.png   standard icons (rounded tile)
 //   public/icons/maskable-{192,512}.png     Android adaptive icons: full-bleed blue,
 //                                           mark inside the 80% safe zone
 //   public/icons/apple-touch-icon.png       180px, opaque (iOS rounds it itself)
@@ -54,7 +54,7 @@ await writeFile(
 void markBlue;
 
 // 2. Standard icons: the tile itself.
-for (const size of [48, 96, 192, 512]) {
+for (const size of [32, 48, 96, 192, 512]) {
   await sharp(SRC).resize(size, size).png({ compressionLevel: 9 }).toFile(join(ICONS, `icon-${size}.png`));
 }
 

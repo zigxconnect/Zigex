@@ -29,6 +29,10 @@ import { pageMetadata } from "@/lib/seo";
 import { PicksSkeleton } from "@/components/digest/PicksView";
 import { RecommendedPicks } from "@/components/digest/RecommendedPicks";
 import { getOptionalAuth } from "@/lib/utils/auth-context";
+import { festiveGreeting, festiveMoment, recapYear } from "@/lib/festive";
+import { SITE_URL } from "@/lib/seo";
+import { YearRecap, type YearRecapData } from "@/components/festive/YearRecap";
+import type { ApplicationRow } from "@/lib/api/applications-shape";
 
 export const metadata: Metadata = pageMetadata({
   title: "Internships, programs and events",
@@ -86,14 +90,40 @@ function BoardSkeleton() {
   );
 }
 
-async function loadApplications(): Promise<ApplicationsSummary | null> {
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** The student's year on Zigex, from the applications already loaded. Null with none this year. */
+function toYearRecap(rows: ApplicationRow[], year: number): YearRecapData | null {
+  const thisYear = rows.filter((r) => {
+    if (!r.created_at || toApplicationStatus(r.status) === "not_applied") return false;
+    // Cameroon time (UTC+1), so a 31 December 23:30 application counts for that year.
+    return new Date(new Date(r.created_at).getTime() + 3_600_000).getUTCFullYear() === year;
+  });
+  if (thisYear.length === 0) return null;
+  const kinds = thisYear.map(applicationKind);
+  const first = thisYear.reduce((a, b) => (new Date(a.created_at!) < new Date(b.created_at!) ? a : b));
+  const firstMonth = new Date(new Date(first.created_at!).getTime() + 3_600_000).getUTCMonth();
+  return {
+    year,
+    applied: thisYear.length,
+    accepted: thisYear.filter((r) => toApplicationStatus(r.status) === "accepted").length,
+    internships: kinds.filter((k) => k === "internship").length,
+    programs: kinds.filter((k) => k === "program").length,
+    events: kinds.filter((k) => k === "event").length,
+    // "Since December" says nothing when it is December.
+    since: firstMonth < 11 ? MONTHS[firstMonth] : null,
+  };
+}
+
+async function loadApplications(): Promise<{ summary: ApplicationsSummary; recap: YearRecapData | null } | null> {
   try {
     const rows = await listApplications({ withPostings: true });
+    const moment = festiveMoment();
     const statuses = rows.map((r) => toApplicationStatus(r.status)).filter((s) => s !== "not_applied");
     const latestRow = rows.find((r) => toApplicationStatus(r.status) !== "not_applied");
     const kind = latestRow ? applicationKind(latestRow) : null;
     const id = latestRow ? targetId(latestRow) : null;
-    return {
+    const summary: ApplicationsSummary = {
       total: statuses.length,
       inReview: statuses.filter((s) => s === "pending").length,
       accepted: statuses.filter((s) => s === "accepted").length,
@@ -107,6 +137,7 @@ async function loadApplications(): Promise<ApplicationsSummary | null> {
             }
           : null,
     };
+    return { summary, recap: moment ? toYearRecap(rows, recapYear()) : null };
   } catch (error) {
     console.error("[feed] applications failed:", error);
     return null;
@@ -147,13 +178,18 @@ function statusLine(apps: ApplicationsSummary | null): string {
 
 export default async function FeedPage() {
   const { user, isAuthenticated } = await getOptionalAuth();
-  const [workspaces, applications, profile] = isAuthenticated
+  const [workspaces, loaded, profile] = isAuthenticated
     ? await Promise.all([
         import("@/lib/actions/intenship.actions").then((m) => m.getUserWorkspaces()).catch(() => []),
         loadApplications(),
         loadProfileStrength(),
       ])
     : [[], null, null];
+  const applications = loaded?.summary ?? null;
+  const recap = loaded?.recap ?? null;
+  // 1 December – 6 January: the greeting changes for Christmas and New Year.
+  const moment = festiveMoment();
+  const firstName = user?.name ? user.name.split(" ")[0] : undefined;
 
   return (
     // No side padding of its own on phones: the shell already gives 16px, and the
@@ -162,7 +198,7 @@ export default async function FeedPage() {
       {isAuthenticated ? (
         <header className="mb-6">
           <h1 className="font-heading text-[28px] font-bold leading-tight tracking-tight text-[#0B1B3F]">
-            Welcome back{user?.name ? `, ${user.name.split(" ")[0]}` : ""}
+            {moment ? festiveGreeting(moment, firstName) : `Welcome back${firstName ? `, ${firstName}` : ""}`}
           </h1>
           <p className="mt-1 text-base text-[#4A5670]">{statusLine(applications)}</p>
         </header>
@@ -185,6 +221,7 @@ export default async function FeedPage() {
 
       <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_260px]">
         <section aria-label="Opportunities" className="min-w-0">
+          {recap && <YearRecap data={recap} siteUrl={SITE_URL} />}
           {isAuthenticated && (
             <Suspense fallback={<PicksSkeleton />}>
               <RecommendedPicks />

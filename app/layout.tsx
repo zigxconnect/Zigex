@@ -63,11 +63,13 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/icons/icon-48.png", sizes: "48x48", type: "image/png" },
-      { url: "/icons/icon-96.png", sizes: "96x96", type: "image/png" },
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      // After favicon.ico (also 32px) in the page, so browsers pick this one for the tab.
+      { url: "/app-icon/icon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/app-icon/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/app-icon/icon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/app-icon/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
-    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/app-icon/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   formatDetection: { telephone: false },
   // Pages set their own title/description/url via pageMetadata(); only shared fields here.
