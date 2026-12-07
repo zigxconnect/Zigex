@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import type { BoardItem } from "@/components/feed/board/board-types";
+import { FOUNDED, FOUNDER, FOUNDER_SENTENCE, TAGLINE, type Faq } from "@/lib/about-zigex";
+import { townOf } from "@/lib/places";
 
 /** The public address of this deployment (production or development). */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://zigexconnect.com").replace(/\/$/, "");
 export const SITE_NAME = "Zigex";
 export const SITE_DESCRIPTION =
-  "Find internships, training programs and events from companies in Bamenda and across Cameroon. Apply with one profile and follow every application.";
+  `${TAGLINE}. Find internships, training programs and events in Bamenda and across Cameroon, free for students.`;
 
 /**
  * Title, description, canonical address, Open Graph and X tags in one go, so
@@ -44,15 +46,40 @@ export function plainText(html: unknown, max = 160): string {
 // Structured data (schema.org JSON-LD): lets Google show internships in job
 // search, events with dates, and the site name and search box in results.
 
+const ORG_ID = `${SITE_URL}/#organization`;
+const FOUNDER_ID = `${SITE_URL}/about#founder`;
+
 export function organizationLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORG_ID,
     name: SITE_NAME,
+    alternateName: ["ZIGEX", "Zigex Connect", "zigexconnect.com"],
     url: SITE_URL,
     logo: `${SITE_URL}/icons/icon-512.png`,
-    description: SITE_DESCRIPTION,
+    slogan: TAGLINE,
+    description: `${SITE_DESCRIPTION} ${FOUNDER_SENTENCE}`,
+    foundingDate: FOUNDED,
+    foundingLocation: { "@type": "Place", name: "Bamenda, Cameroon" },
+    founder: {
+      "@type": "Person",
+      "@id": FOUNDER_ID,
+      name: FOUNDER.name,
+      jobTitle: FOUNDER.jobTitle,
+      url: `${SITE_URL}${FOUNDER.profilePath}`,
+      sameAs: FOUNDER.links,
+    },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Mawa, Mile 6 Nkwen",
+      addressLocality: "Bamenda",
+      addressRegion: "North West",
+      addressCountry: "CM",
+    },
+    contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: "zigexconnect.com@gmail.com", telephone: "+237650146590" },
     areaServed: { "@type": "Country", name: "Cameroon" },
+    knowsAbout: ["Internships in Cameroon", "Internships in Bamenda", "Training programs", "Student events", "Internship management", "Intern fee and expense management"],
   };
 }
 
@@ -60,8 +87,11 @@ export function websiteLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
     name: SITE_NAME,
     url: SITE_URL,
+    description: TAGLINE,
+    publisher: { "@id": ORG_ID },
     potentialAction: {
       "@type": "SearchAction",
       target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/feed?q={search_term_string}` },
@@ -70,12 +100,37 @@ export function websiteLd() {
   };
 }
 
+/** Where a page sits in the site ("Zigex › Internships in Bamenda"), shown by Google instead of the address. */
+export function breadcrumbLd(trail: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: SITE_NAME, path: "/" }, ...trail].map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, item: `${SITE_URL}${t.path}` })),
+  };
+}
+
+/** Only for questions shown on the same page. */
+export function faqLd(faqs: Faq[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+}
+
+export function aboutPageLd() {
+  return { "@context": "https://schema.org", "@type": "AboutPage", url: `${SITE_URL}/about`, name: "About Zigex", mainEntity: { "@id": ORG_ID } };
+}
+
 const place = (item: BoardItem) => ({
   "@type": "Place",
   name: item.location || "Cameroon",
   address: {
     "@type": "PostalAddress",
-    addressLocality: item.location?.split(",").map((s) => s.trim()).filter(Boolean).pop() || "Bamenda",
+    ...(item.location && { streetAddress: item.location }),
+    // The town itself: "Mile 6 Nkwen" alone isn't a place search engines know.
+    addressLocality: townOf(item.location)?.name ?? (item.location?.split(",").map((s) => s.trim()).filter(Boolean).pop() || "Bamenda"),
+    ...(townOf(item.location) && { addressRegion: townOf(item.location)!.region }),
     addressCountry: "CM",
   },
 });

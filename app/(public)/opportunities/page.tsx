@@ -15,7 +15,7 @@ import { outsourcedHref, readOutsourcedFilters, type OutsourcedSection } from "@
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "More opportunities",
+  title: "Fellowships and opportunities for Cameroon students",
   description: "Summits, competitions, foreign programs and fellowships for students in Cameroon. Apply directly on the organiser's site.",
   path: "/opportunities",
 });

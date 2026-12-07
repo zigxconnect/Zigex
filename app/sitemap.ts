@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { listPublicFeed, type FeedKind } from "@/lib/api/services/feed";
 import { SITE_URL } from "@/lib/seo";
+import { LANDINGS } from "@/lib/seo-landings";
 import { listPublicProfileUsernames } from "@/lib/api/services/public-profile";
 import { listAllOutsourced } from "@/lib/api/services/outsourced";
 import { slugifyUsername } from "@/lib/utils";
@@ -12,7 +13,7 @@ export const revalidate = 3600;
 const KINDS: FeedKind[] = ["internships", "programs", "events"];
 
 /**
- * Public pages only: home, Explore, privacy, every open opportunity
+ * Public pages only: home, Explore, the search pages (internships in Bamenda…), about, privacy, every open opportunity
  * (/feed/<name>, the shareable address), every company with one and every
  * student profile its owner made public.
  * Signed-in pages aren't listed; robots.txt keeps crawlers out of them.
@@ -23,6 +24,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "daily", priority: 1 },
     { url: `${SITE_URL}/feed`, lastModified: now, changeFrequency: "hourly", priority: 0.9 },
     { url: `${SITE_URL}/opportunities`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
+    ...LANDINGS.map((l) => ({ url: `${SITE_URL}${l.path}`, lastModified: now, changeFrequency: "daily" as const, priority: 0.9 })),
+    { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/for-companies`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/privacy`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${SITE_URL}/terms`, changeFrequency: "yearly", priority: 0.2 },
   ];

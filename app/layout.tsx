@@ -11,6 +11,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { IS_PRODUCTION } from "@/lib/app-env";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, jsonLdScript, organizationLd, websiteLd } from "@/lib/seo";
+import { FOUNDER } from "@/lib/about-zigex";
 import { InstallPromptCatcher } from "@/components/providers/InstallPromptCatcher";
 import { InstallAppBanner } from "@/components/providers/InstallAppBanner";
 import { BrokenImageGuard } from "@/components/providers/BrokenImageGuard";
@@ -53,8 +54,13 @@ export const metadata: Metadata = {
     "tech training programs",
     "student events Cameroon",
     "SEED Bamenda",
+    "internship places in Bamenda",
+    "internship management system Cameroon",
     "Zigex",
   ],
+  authors: [{ name: FOUNDER.name, url: FOUNDER.profilePath }],
+  creator: FOUNDER.name,
+  publisher: SITE_NAME,
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,

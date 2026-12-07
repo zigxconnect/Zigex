@@ -11,7 +11,7 @@ import { ArrowLeft, ExternalLink } from "lucide-react";
 import { OutsourcedGallery } from "@/components/outsourced/OutsourcedGallery";
 import { dayLabel, fundingLabel, placeLabel, typeLabel } from "@/components/outsourced/outsourced-labels";
 import { getOutsourced } from "@/lib/api/services/outsourced";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbLd, jsonLdScript, pageMetadata, plainText } from "@/lib/seo";
 import { getOptionalAuth } from "@/lib/utils/auth-context";
 import { DETAIL_BAND } from "@/components/feed/board/board-types";
 
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props) {
   const { id } = await params;
   const o = await getOutsourced(id);
   if (!o) return { title: "Opportunity not found" };
-  return pageMetadata({ title: o.title, description: `${typeLabel(o.type) || "Opportunity"} by ${o.organization}, ${placeLabel(o)}.`, path: `/opportunities/${encodeURIComponent(o.slug || o.id)}` });
+  return pageMetadata({ title: o.title, description: plainText(`${typeLabel(o.type) || "Opportunity"} by ${o.organization}, ${placeLabel(o)}. ${o.description ?? ""}`), path: `/opportunities/${encodeURIComponent(o.slug || o.id)}` });
 }
 
 export default async function OutsourcedDetailPage({ params }: Props) {
@@ -49,6 +49,7 @@ export default async function OutsourcedDetailPage({ params }: Props) {
     // No side padding of its own on phones: the shell gives 16px, and the picture
     // and DETAIL_BAND sections stretch past it to the screen edges.
     <div className="mx-auto w-full max-w-3xl py-6 sm:px-6 sm:py-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbLd([{ name: "More opportunities", path: "/opportunities" }, { name: o.title, path: `/opportunities/${encodeURIComponent(o.slug || o.id)}` }]))} />
       <Link href="/opportunities" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#155DFC] hover:underline">
         <ArrowLeft className="h-4 w-4" aria-hidden="true" /> More opportunities
       </Link>

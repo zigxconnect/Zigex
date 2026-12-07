@@ -15,8 +15,8 @@ import { FestiveLights, FestiveLogo } from "@/components/festive/Festive";
 const NAV_LINKS = [
   { label: "Opportunities", href: "/feed" },
   { label: "How it works", href: "/#how-it-works" },
-  { label: "For companies", href: "/#companies" },
-  { label: "About", href: "/#mission" },
+  { label: "For companies", href: "/for-companies" },
+  { label: "About", href: "/about" },
 ];
 
 export function SiteHeader() {

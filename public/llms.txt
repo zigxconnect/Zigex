@@ -1,0 +1,20 @@
+# Zigex
+
+> Bridging the gap between talent and real world opportunities. Zigex is a career platform from Bamenda, Cameroon, that connects students and young talent with internships, training programs, events and other opportunities, and gives companies the tools to manage them. Zigex was founded in 2024 by Mazwewoh John Brindi, a Computer Engineer.
+
+- Founder: Mazwewoh John Brindi, Founder and Computer Engineer
+- Founded: 2024
+- Based in: Mawa, Mile 6 Nkwen, Bamenda, North West Region, Cameroon
+- Students: free profile, applications and tracking, internship workspace with check-in and tasks, downloadable digital logbook, AI career help
+- Companies: free postings, applicant management with AI scoring, location-checked attendance, tasks, weekly marks and performance reports, financial management (fees, expenses, PIN-protected withdrawals, audit trail), team roles, analytics
+
+## Pages
+
+- [About Zigex and its founder](https://zigexconnect.com/about)
+- [Internships in Bamenda](https://zigexconnect.com/internships-in-bamenda)
+- [Internships in Cameroon](https://zigexconnect.com/internships-in-cameroon)
+- [Training programs in Cameroon](https://zigexconnect.com/training-programs-in-cameroon)
+- [Events in Cameroon](https://zigexconnect.com/events-in-cameroon)
+- [Fellowships, summits and other opportunities](https://zigexconnect.com/opportunities)
+- [All open opportunities](https://zigexconnect.com/feed)
+- [Zigex for companies](https://zigexconnect.com/for-companies)

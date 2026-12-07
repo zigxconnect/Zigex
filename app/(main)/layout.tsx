@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { pageMetadata, SITE_DESCRIPTION } from "@/lib/seo";
 
 const home = pageMetadata({ title: "Zigex: internships, programs and events in Cameroon", description: SITE_DESCRIPTION, path: "/" });
-export const metadata: Metadata = { ...home, title: { absolute: "Zigex: internships, programs and events in Cameroon" } };
+export const metadata: Metadata = { ...home, title: { absolute: "Zigex: internships, programs and events in Cameroon", template: "%s | Zigex" } };
 
 /**
  * Layout for the landing and privacy pages: page content plus the footer

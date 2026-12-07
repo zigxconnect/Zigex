@@ -31,7 +31,7 @@ import type { FeedKind } from "@/lib/api/services/feed";
 import { getOptionalAuth } from "@/lib/utils/auth-context";
 import { getMyProfile } from "@/lib/api/services/profile";
 import type { ApplyPrefill } from "@/components/apply/ApplyDialog";
-import { jsonLdScript, opportunityLd, pageMetadata, plainText as seoText } from "@/lib/seo";
+import { breadcrumbLd, jsonLdScript, opportunityLd, pageMetadata, plainText as seoText } from "@/lib/seo";
 
 export type BackLink = { href: string; label: string };
 
@@ -126,6 +126,7 @@ export async function OpportunityDetail({ id, back }: { id: string; back: BackLi
   return (
     <div className="mx-auto w-full max-w-6xl pb-32 lg:pb-16">
       {structuredData && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(structuredData)} />}
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbLd([{ name: "Opportunities", path: "/feed" }, { name: item.title, path: publicPostingPath(item) }]))} />
       <Link
         href={back.href}
         className="mb-6 inline-flex h-10 items-center gap-2 rounded-lg pr-2 text-sm font-semibold text-[#4A5670] hover:text-[#0B1B3F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155DFC]"

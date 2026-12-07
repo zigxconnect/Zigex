@@ -35,7 +35,7 @@ import { YearRecap, type YearRecapData } from "@/components/festive/YearRecap";
 import type { ApplicationRow } from "@/lib/api/applications-shape";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Internships, programs and events",
+  title: "Internships, programs and events in Cameroon",
   description: "Search open internships, training programs and events from verified companies in Bamenda and across Cameroon.",
   path: "/feed",
 });

@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
+import { TAGLINE } from "@/lib/about-zigex";
 import type { BoardItem } from "@/components/feed/board/board-types";
 
 /**
@@ -79,11 +80,11 @@ export async function siteImage() {
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", width: 820 }}>
           <Brand logo={b.logo} />
           <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-            <div style={{ fontFamily: "Host Grotesk", fontSize: 76, lineHeight: 1.04, letterSpacing: -2, color: "white" }}>
+            <div style={{ fontFamily: "Host Grotesk", fontSize: 64, lineHeight: 1.06, letterSpacing: -2, color: "white" }}>
               Internships, programs and events in Cameroon.
             </div>
             <div style={{ fontFamily: "Inter", fontWeight: 500, fontSize: 30, lineHeight: 1.35, color: ICE }}>
-              Apply with one profile and follow every reply.
+              {`${TAGLINE}.`}
             </div>
           </div>
           <div style={{ fontFamily: "Inter", fontWeight: 600, fontSize: 24, color: ICE }}>zigexconnect.com</div>

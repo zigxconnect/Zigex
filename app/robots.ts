@@ -10,8 +10,8 @@ export default function robots(): MetadataRoute.Robots {
             userAgent: '*',
             allow: ['/', '/api/health'],
             // Signed-in areas and the API: nothing for search engines there. Public student
-            // profiles (/profile/…) stay open; each page says whether it may be listed.
-            disallow: ['/api/', '/dashboard/', '/notifications', '/profile-settings', '/programs/', '/student/', '/intern/', '/create-profile', '/profile-complete', '/studio'],
+            // profiles (/profile/…) stay open, and /programs/<name> sends crawlers to the public /feed/<name>; each page says whether it may be listed.
+            disallow: ['/api/', '/dashboard/', '/notifications', '/profile-settings', '/student/', '/intern/', '/create-profile', '/profile-complete', '/studio'],
         },
         sitemap: `${SITE_URL}/sitemap.xml`,
         host: SITE_URL,
