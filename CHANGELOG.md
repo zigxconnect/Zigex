@@ -6,7 +6,7 @@ New changes go under a top section `## 1.8.3 (2026-11-10)
 
 - **Sign-up codes:** if your verification code can't be emailed, Zigex tells you straight away (with "Send a new code" and Google as options) instead of leaving you waiting. Signing in before verifying sends you a fresh code, once.
 
-## 1.12.0 (2026-12-07)
+## 1.12.1 (2026-12-07)
 
 - **Check-in codes:** scan your supervisor's code, in Zigex or with your phone's camera, to check in.
 - **For companies:** links to the company site work again.
