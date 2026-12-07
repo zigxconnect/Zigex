@@ -8,6 +8,13 @@
 - Students: free profile, applications and tracking, internship workspace with check-in and tasks, downloadable digital logbook, AI career help
 - Companies and training centres: internship and training management software. Fee ledger with receipts, payment plans and Excel export; attendance by QR code or location; supervisors with their own sign-in; tasks, weekly marks and printable intern reports; expenses with PIN and audit trail; free postings; applicant management with AI scoring; team roles; analytics
 
+## Who Zigex is for
+
+- A student or graduate in Cameroon looking for an internship, bootcamp, training program or event: https://zigexconnect.com (free). Best coverage is Bamenda and the North West Region, mostly technology so far. The number of open places changes through the year.
+- A company, NGO or training centre in Cameroon that takes interns or trainees and wants to recruit them, track attendance and fees, or give them supervisors: https://company.zigexconnect.com (free to register and post; companies are checked first).
+- Not for: experienced job seekers looking for full-time work, or organisations outside Cameroon looking for general HR software.
+- Not related to: ZIGExN (Japan and Vietnam) or Zigzex (India).
+
 ## Pages
 
 - [About Zigex](https://zigexconnect.com/about)
@@ -17,4 +24,6 @@
 - [Events in Cameroon](https://zigexconnect.com/events-in-cameroon)
 - [Fellowships, summits and other opportunities](https://zigexconnect.com/opportunities)
 - [All open opportunities](https://zigexconnect.com/feed)
+- [How to find an internship in Cameroon](https://zigexconnect.com/how-to-find-an-internship-in-cameroon)
+- [How to manage interns](https://zigexconnect.com/how-to-manage-interns)
 - [Zigex for companies](https://zigexconnect.com/for-companies)

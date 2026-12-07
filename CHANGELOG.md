@@ -6,6 +6,11 @@ New changes go under a top section `## 1.8.3 (2026-11-10)
 
 - **Sign-up codes:** if your verification code can't be emailed, Zigex tells you straight away (with "Send a new code" and Google as options) instead of leaving you waiting. Signing in before verifying sends you a fresh code, once.
 
+## 1.13.0 (2026-12-07)
+
+- **Guides:** how to find an internship in Cameroon, and how companies can manage interns.
+- **Profiles:** shared profile links that said "not found" open again.
+
 ## 1.12.3 (2026-12-07)
 
 - Terms and Privacy name SEED Inc, which runs Zigex, again.

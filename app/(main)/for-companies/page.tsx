@@ -54,6 +54,9 @@ export default function ForCompaniesPage() {
           <TextGrid items={COMPANY_FEATURES} />
         </section>
         <FaqList faqs={FAQS} />
+        <p className="text-[15px]">
+          <Link href="/how-to-manage-interns" className="font-semibold text-[#155DFC] hover:underline">Guide: how to manage interns</Link>
+        </p>
       </div>
     </div>
   );

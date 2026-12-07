@@ -29,7 +29,8 @@ function searchName(data: Record<string, any>) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { username } = await params;
-  const data = await getPublicProfileRow(decodeURIComponent(username)).catch(() => null);
+  // Null = no such student. An outage throws instead: it must not tell Google to drop the page.
+  const data = await getPublicProfileRow(decodeURIComponent(username));
   if (!data) return { title: "Student not found", robots: { index: false, follow: false } };
   const name = searchName(data) || "Zigex student";
   const school = [data.field_of_study, data.university].map(cleanName).filter(Boolean).join(", ");

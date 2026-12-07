@@ -140,6 +140,7 @@ export async function SearchLanding({ path }: { path: string }) {
           {LANDINGS.filter((o) => o.path !== path).map((o) => (
             <Link key={o.path} href={o.path} className="text-[#155DFC] hover:underline">{o.h1}</Link>
           ))}
+          <Link href="/how-to-find-an-internship-in-cameroon" className="text-[#155DFC] hover:underline">How to find an internship</Link>
           <Link href="/about" className="text-[#155DFC] hover:underline">About Zigex</Link>
         </nav>
       </div>

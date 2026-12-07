@@ -59,6 +59,10 @@ export function organizationLd() {
     url: SITE_URL,
     logo: `${SITE_URL}/icons/icon-512.png`,
     slogan: TAGLINE,
+    // Search engines and AI assistants mix Zigex up with companies that have similar names.
+    disambiguatingDescription: "Internship and career platform in Bamenda, Cameroon (zigexconnect.com). Not related to ZIGExN of Japan and Vietnam or Zigzex of India.",
+    sameAs: ["https://github.com/zigxconnect"],
+    audience: [{ "@type": "Audience", audienceType: "Students and recent graduates in Cameroon" }, { "@type": "BusinessAudience", audienceType: "Companies and training centres in Cameroon that take interns" }],
     description: `${SITE_DESCRIPTION} ${FOUNDER_SENTENCE}`,
     foundingDate: FOUNDED,
     foundingLocation: { "@type": "Place", name: "Bamenda, Cameroon" },
@@ -97,6 +101,21 @@ export function websiteLd() {
       target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/feed?q={search_term_string}` },
       "query-input": "required name=search_term_string",
     },
+  };
+}
+
+export function articleLd(a: { title: string; description: string; path: string; updated: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.title,
+    description: a.description,
+    url: `${SITE_URL}${a.path}`,
+    mainEntityOfPage: `${SITE_URL}${a.path}`,
+    dateModified: a.updated,
+    inLanguage: "en",
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
   };
 }
 

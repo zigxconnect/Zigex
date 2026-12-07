@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { listPublicFeed, type FeedKind } from "@/lib/api/services/feed";
 import { SITE_URL } from "@/lib/seo";
+import { GUIDES } from "@/lib/seo-guides";
 import { LANDINGS } from "@/lib/seo-landings";
 import { listPublicProfileUsernames } from "@/lib/api/services/public-profile";
 import { listAllOutsourced } from "@/lib/api/services/outsourced";
@@ -25,6 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/feed`, lastModified: now, changeFrequency: "hourly", priority: 0.9 },
     { url: `${SITE_URL}/opportunities`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
     ...LANDINGS.map((l) => ({ url: `${SITE_URL}${l.path}`, lastModified: now, changeFrequency: "daily" as const, priority: 0.9 })),
+    ...GUIDES.map((g) => ({ url: `${SITE_URL}${g.path}`, lastModified: new Date(g.updated), changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/for-companies`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/privacy`, changeFrequency: "yearly", priority: 0.2 },

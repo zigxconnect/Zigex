@@ -1,9 +1,10 @@
 {
   "name": "zigex",
-  "version": "1.12.3",
+  "version": "1.13.0",
   "type": "module",
   "private": true,
   "scripts": {
+    "indexnow": "node scripts/indexnow.mjs",
     "dev": "node --max-http-header-size=128000 node_modules/next/dist/bin/next dev --webpack",
     "dev:local-ai": "node scripts/dev-local-ai.mjs",
     "build": "next build --webpack",
