@@ -6,6 +6,10 @@ New changes go under a top section `## 1.8.3 (2026-11-10)
 
 - **Sign-up codes:** if your verification code can't be emailed, Zigex tells you straight away (with "Send a new code" and Google as options) instead of leaving you waiting. Signing in before verifying sends you a fresh code, once.
 
+## 1.12.3 (2026-12-07)
+
+- Terms and Privacy name SEED Inc, which runs Zigex, again.
+
 ## 1.12.2 (2026-12-07)
 
 - **Workspace:** see the names of the other interns in your department.
