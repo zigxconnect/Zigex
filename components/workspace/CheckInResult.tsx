@@ -106,10 +106,11 @@ export function currentPosition(): Promise<{ lat?: number; lng?: number }> {
   });
 }
 
-/** The QR holds either a raw token or a link with ?token=. */
+/** The QR holds a supervisor's link (?c=), an older poster's link (?token=), or the code itself. */
 export function tokenFromScan(text: string): string {
   try {
-    return new URL(text).searchParams.get("token") ?? text;
+    const q = new URL(text).searchParams;
+    return q.get("c") ?? q.get("token") ?? text;
   } catch {
     return text;
   }

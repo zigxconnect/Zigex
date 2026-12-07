@@ -65,6 +65,15 @@ export async function checkIn(internshipId: string, latitude?: number, longitude
   return res.data;
 }
 
+/** A supervisor's code (internship or program). The backend checks the code and answers 200 when already checked in. */
+export async function checkInWithCode(code: string, latitude?: number, longitude?: number): Promise<{ already: boolean }> {
+  const res = await serverApi.post<LogRow>("/attendance/check-in", {
+    code,
+    ...(latitude !== undefined && longitude !== undefined ? { latitude, longitude } : {}),
+  });
+  return { already: Boolean((res as { already_checked_in?: boolean }).already_checked_in) };
+}
+
 /** PATCH /attendance/logs/{logId}/check-out — closes the log. 400 when already checked out. */
 export async function checkOut(
   logId: string,
@@ -84,8 +93,8 @@ export function logsToAttendance(logs: LogRow[]) {
     const day = logDay(log);
     if (!day) continue;
     attendance_logs[day] = {
-      status: "present",
-      confirmed_at: log.check_in_time ?? log.created_at ?? day,
+      status: log.attendance_status ?? "present",
+      confirmed_at: log.check_in_time ?? log.check_in ?? log.created_at ?? day,
       method: "check_in",
     };
   }

@@ -127,7 +127,7 @@ export function attendanceCalendar(
       const log = byDay.get(key);
       let state: CalendarDay["state"];
       if (date < start || date > end) state = "outside";
-      else if (log) state = hasReport(log) ? "reported" : "checked-in";
+      else if (log && !["absent", "excused"].includes(String(log.attendance_status))) state = hasReport(log) ? "reported" : "checked-in";
       else if (key === dayKey(today)) state = "today";
       else if (date > today) state = "upcoming";
       else state = "missed";
