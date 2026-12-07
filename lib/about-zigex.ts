@@ -13,7 +13,7 @@ export const FOUNDER = {
   links: ["https://www.linkedin.com/in/mazwewohjohnbrindi/", "https://github.com/johnbrindi"],
 };
 
-/** The answer to "Who founded Zigex?", used word for word wherever it's asked. */
+/** For search engines only (search descriptions and structured data): never shown on a page. */
 export const FOUNDER_SENTENCE = `Zigex was founded in ${FOUNDED} by ${FOUNDER.name}, a Computer Engineer.`;
 
 export const STUDENT_FEATURES = [
@@ -38,8 +38,7 @@ export const COMPANY_FEATURES = [
 export type Faq = { q: string; a: string };
 
 export const ABOUT_FAQS: Faq[] = [
-  { q: "What is Zigex?", a: `Zigex is a Cameroonian career platform that connects students and young talent with internships, training programs, events and other opportunities, and gives companies the tools to run them. Its tagline is "${TAGLINE}". ${FOUNDER_SENTENCE}` },
-  { q: "Who founded Zigex?", a: FOUNDER_SENTENCE },
+  { q: "What is Zigex?", a: `Zigex is a Cameroonian career platform that connects students and young talent with internships, training programs, events and other opportunities, and gives companies the tools to run them. Its tagline is "${TAGLINE}".` },
   { q: "When was Zigex founded?", a: `Zigex was founded in ${FOUNDED} in Bamenda, Cameroon.` },
   { q: "Where is Zigex based?", a: "Zigex is based at Mawa, Mile 6 Nkwen, Bamenda, in the North West Region of Cameroon. Opportunities cover the whole country, and some are remote or abroad." },
   { q: "Is Zigex free?", a: "Creating a student account and applying is free, and companies post for free. Some programs and internships charge their own fee, which is shown before you apply." },

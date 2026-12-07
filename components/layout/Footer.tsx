@@ -4,15 +4,15 @@ import React from "react";
 import Link from "next/link";
 import { FaLinkedin, FaTwitter, FaFacebook, FaGithub } from "react-icons/fa";
 import { MapPin, Mail, Phone } from "lucide-react";
-import { FOUNDED, FOUNDER, TAGLINE } from "@/lib/about-zigex";
-import { LANDINGS } from "@/lib/seo-landings";
+import { ADMIN_APP_URL } from "@/lib/app-urls";
 
 // UX: every footer link goes somewhere real (they all pointed at /feed or "#").
 const PLATFORM_LINKS = [
   { label: "Opportunities", href: "/feed" },
-  ...LANDINGS.map((l) => ({ label: l.h1, href: l.path })),
-  { label: "For companies", href: "/for-companies" },
-  { label: "About Zigex", href: "/about" },
+  { label: "Internships", href: "/feed?type=internships" },
+  { label: "Programs", href: "/feed?type=programs" },
+  { label: "Events", href: "/feed?type=events" },
+  { label: "For companies", href: `${ADMIN_APP_URL}/company/sign-up` },
 ];
 
 // TODO(content): add the real profile URLs; until then these icons are not shown as links.
@@ -38,7 +38,7 @@ export const Footer: React.FC = () => {
               </span>
             </Link>
             <p className="text-[#C9D6F2] text-sm leading-relaxed max-w-sm">
-              {TAGLINE}. Founded in {FOUNDED} by {FOUNDER.name}.
+              Internships, training programs and events for students in Bamenda and across Cameroon. One profile for every application.
             </p>
             <div className="flex space-x-3">
               {/* UX: icon-only links need an accessible name; "#" links are not rendered. */}

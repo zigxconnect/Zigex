@@ -10,7 +10,7 @@
 
 ## Pages
 
-- [About Zigex and its founder](https://zigexconnect.com/about)
+- [About Zigex](https://zigexconnect.com/about)
 - [Internships in Bamenda](https://zigexconnect.com/internships-in-bamenda)
 - [Internships in Cameroon](https://zigexconnect.com/internships-in-cameroon)
 - [Training programs in Cameroon](https://zigexconnect.com/training-programs-in-cameroon)

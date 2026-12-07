@@ -47,7 +47,7 @@ export function plainText(html: unknown, max = 160): string {
 // search, events with dates, and the site name and search box in results.
 
 const ORG_ID = `${SITE_URL}/#organization`;
-const FOUNDER_ID = `${SITE_URL}/about#founder`;
+const FOUNDER_ID = `${SITE_URL}/#founder`;
 
 export function organizationLd() {
   return {

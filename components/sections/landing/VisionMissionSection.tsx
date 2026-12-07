@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { FOUNDER_SENTENCE } from "@/lib/about-zigex";
 import { landingContainer } from "./landing-ui";
 
 /**
@@ -27,10 +25,6 @@ export const VisionMissionSection = () => {
               Every aspiring talent in Bamenda and beyond has direct access to the opportunities that shape the future.
             </p>
           </div>
-          <p className="text-[15px] leading-relaxed text-[#4A5670] sm:col-span-2">
-            {FOUNDER_SENTENCE}{" "}
-            <Link href="/about" className="font-semibold text-[#155DFC] hover:underline">About Zigex</Link>
-          </p>
         </div>
       </div>
     </section>

@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
 import { landingButton, landingContainer } from "./landing-ui";
-import { TAGLINE } from "@/lib/about-zigex";
 import { FestiveHeroNote } from "@/components/festive/FestiveHeroNote";
 
 // Real Zigex students, the strongest proof the page has; it leads the visual.
@@ -22,7 +21,6 @@ const BamendaHeroSection = ({ card }: { card?: React.ReactNode }) => {
         {/* Copy: left-aligned at every size, so the eye starts in one place. */}
         <div className="hero-enter lg:col-span-6">
           <FestiveHeroNote />
-          <p className="mb-4 text-[15px] font-semibold text-[#155DFC]">{TAGLINE}</p>
           <h1 className="font-heading text-[2.5rem] font-bold leading-[1.05] tracking-[-0.02em] text-[#0B1B3F] sm:text-5xl lg:text-[3.5rem]">
             Get real work experience before you graduate.
           </h1>

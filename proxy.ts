@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { ACCESS_TOKEN_COOKIE, API_PREFIX, BACKEND_URL } from "@/lib/api/config";
+import { ADMIN_APP_URL } from "@/lib/app-urls";
 import { LANDINGS } from "@/lib/seo-landings";
 import { readSession } from "@/lib/api/jwt";
 import { sanitizeRedirectUrl } from "@/lib/utils/redirect";
@@ -28,7 +29,6 @@ const PUBLIC_API_PREFIXES = ["/api/v1/", "/api/health", "/api/push-key"];
 // Company and supervisor pages live in the admin app now.
 // Not "/company": /company/[id] is the student-facing company page.
 const ADMIN_APP_PREFIXES = ["/admin", "/company/sign-up", "/verify-otp", "/supervisor"];
-const ADMIN_APP_URL = (process.env.NEXT_PUBLIC_ADMIN_APP_URL ?? "https://admin.zigexconnect.com").replace(/\/$/, "");
 
 // Opportunity pages opened by id (/feed/<id>, /programs/<id>/updates): the
 // readable address. Old links, shares and notifications use ids.
