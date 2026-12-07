@@ -328,7 +328,7 @@ export function WorkspaceView({ data }: { data: WorkspaceData }) {
                 <AttendanceCard calendar={calendar} />
               </div>
               <div className="order-4">
-                <PeoplePanel mentor={mentor} interns={fellowInterns} onOpenTeam={() => setTeamOpen(true)} />
+                <PeoplePanel mentor={mentor} interns={fellowInterns} department={data.department} onOpenTeam={() => setTeamOpen(true)} />
               </div>
             </aside>
           </div>
@@ -362,7 +362,7 @@ export function WorkspaceView({ data }: { data: WorkspaceData }) {
 
       {reportOpen && <DailyReportModal isOpen={reportOpen} onClose={() => setReportOpen(false)} internshipId={reportTargetId} taskSuggestions={sortedTasks.map((t) => t.title).filter(Boolean)} />}
       <TaskDialog task={openTask} onClose={() => setOpenTask(null)} />
-      <TeamDialog open={teamOpen} onClose={() => setTeamOpen(false)} mentor={mentor} supervisors={fellowSupervisors} interns={fellowInterns} />
+      <TeamDialog open={teamOpen} onClose={() => setTeamOpen(false)} mentor={mentor} supervisors={fellowSupervisors} interns={fellowInterns} department={data.department} />
       <LogbookPreviewModal
         isOpen={logbookOpen}
         onClose={() => setLogbookOpen(false)}
@@ -535,7 +535,7 @@ function MentorContact({ mentor }: { mentor: any }) {
   );
 }
 
-function PeoplePanel({ mentor, interns, onOpenTeam }: { mentor: any; interns: any[]; onOpenTeam: () => void }) {
+function PeoplePanel({ mentor, interns, department, onOpenTeam }: { mentor: any; interns: any[]; department?: string | null; onOpenTeam: () => void }) {
   const people = interns.map(personOf);
   return (
     <Panel id="people" title="People">
@@ -559,7 +559,7 @@ function PeoplePanel({ mentor, interns, onOpenTeam }: { mentor: any; interns: an
         </div>
 
         <div className="border-t border-[#EEF2FA] pt-4">
-          <h3 className={cn("text-sm font-semibold", ink)}>Other interns</h3>
+          <h3 className={cn("text-sm font-semibold", ink)}>{department ? `Other interns in ${department}` : "Other interns"}</h3>
           {people.length ? (
             <div className="mt-3 flex items-center justify-between gap-3">
               <div className="flex -space-x-2">
@@ -577,7 +577,7 @@ function PeoplePanel({ mentor, interns, onOpenTeam }: { mentor: any; interns: an
               <TextLink onClick={onOpenTeam}>See everyone</TextLink>
             </div>
           ) : (
-            <p className={cn("mt-1 text-sm", body)}>You&apos;re the only intern here so far.</p>
+            <p className={cn("mt-1 text-sm", body)}>{department ? `You're the only intern in ${department} so far.` : "You're the only intern here so far."}</p>
           )}
         </div>
       </div>
@@ -585,16 +585,16 @@ function PeoplePanel({ mentor, interns, onOpenTeam }: { mentor: any; interns: an
   );
 }
 
-function TeamDialog({ open, onClose, mentor, supervisors, interns }: { open: boolean; onClose: () => void; mentor: any; supervisors: any[]; interns: any[] }) {
+function TeamDialog({ open, onClose, mentor, supervisors, interns, department }: { open: boolean; onClose: () => void; mentor: any; supervisors: any[]; interns: any[]; department?: string | null }) {
   const leads = [mentor, ...supervisors].filter(Boolean).filter((s, i, all) => all.findIndex((o) => (o.email ?? o.full_name) === (s.email ?? s.full_name)) === i);
   const people = interns.map(personOf);
   return (
     <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
       <DialogContent className="max-h-[85vh] w-[calc(100%-2rem)] gap-0 overflow-y-auto rounded-2xl bg-white p-0 sm:max-w-lg">
         <div className="border-b border-[#EEF2FA] px-6 py-5 pr-14">
-          <DialogTitle className={cn("font-heading text-xl font-semibold", ink)}>People on this placement</DialogTitle>
+          <DialogTitle className={cn("font-heading text-xl font-semibold", ink)}>{department ? `People in ${department}` : "People on this placement"}</DialogTitle>
           <DialogDescription className={cn("mt-1 text-sm", body)}>
-            {leads.length} {leads.length === 1 ? "supervisor" : "supervisors"} and {people.length} {people.length === 1 ? "intern" : "interns"}
+            {leads.length} {leads.length === 1 ? "supervisor" : "supervisors"} and {people.length} other {people.length === 1 ? "intern" : "interns"}
           </DialogDescription>
         </div>
         {leads.length > 0 && (

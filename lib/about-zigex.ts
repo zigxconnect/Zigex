@@ -26,11 +26,13 @@ export const STUDENT_FEATURES = [
 ];
 
 export const COMPANY_FEATURES = [
+  { title: "Internship fee and payment tracking", text: "A ledger shows what each intern or trainee agreed to pay, has paid and still owes, by program and cohort. Numbered receipts, payment plans, import of old payments, and Excel or CSV export." },
+  { title: "Attendance by QR code and location", text: "Interns scan a code or check in on their phone, and you can compare that with your office on a map. See any day's register, correct it with a reason, and export it for schools." },
+  { title: "Supervisors", text: "Give each group of interns a supervisor with their own sign-in. They mark attendance, give tasks and review daily reports, without seeing payments." },
+  { title: "Tasks, marks and intern reports", text: "Give work, mark it every week and print a performance report for the intern's school." },
+  { title: "Expenses and financial control", text: "Record expenses and withdrawals, see your balance and the last 12 months, and protect changes with a PIN. An audit trail shows who did what." },
   { title: "Post for free", text: "Publish internships, training programs and events, and share other opportunities, once the Zigex team has verified your company." },
   { title: "Applicant management with AI", text: "Review applicants in one inbox, see an AI score of how well each one fits, message them, and send welcome and onboarding emails." },
-  { title: "Attendance with location", text: "Put your office on a map and see whether interns checked in from there. You can require it." },
-  { title: "Tasks, marks and reports", text: "Give interns tasks, mark them every week and print a performance report. Supervisors get their own sign-in." },
-  { title: "Financial management", text: "Track what interns owe and have paid, record expenses and PIN-protected withdrawals, see the audit trail and export to CSV." },
   { title: "Team roles", text: "Invite colleagues as admin, manager, content editor, recruiter or viewer, so nobody shares a password." },
   { title: "Analytics", text: "See where applicants study, how fast you answer and how your opportunities perform." },
 ];

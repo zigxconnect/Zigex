@@ -6,7 +6,7 @@
 - Founded: 2024
 - Based in: Mawa, Mile 6 Nkwen, Bamenda, North West Region, Cameroon
 - Students: free profile, applications and tracking, internship workspace with check-in and tasks, downloadable digital logbook, AI career help
-- Companies: free postings, applicant management with AI scoring, location-checked attendance, tasks, weekly marks and performance reports, financial management (fees, expenses, PIN-protected withdrawals, audit trail), team roles, analytics
+- Companies and training centres: internship and training management software. Fee ledger with receipts, payment plans and Excel export; attendance by QR code or location; supervisors with their own sign-in; tasks, weekly marks and printable intern reports; expenses with PIN and audit trail; free postings; applicant management with AI scoring; team roles; analytics
 
 ## Pages
 

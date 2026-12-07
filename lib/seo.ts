@@ -79,7 +79,7 @@ export function organizationLd() {
     },
     contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: "zigexconnect.com@gmail.com", telephone: "+237650146590" },
     areaServed: { "@type": "Country", name: "Cameroon" },
-    knowsAbout: ["Internships in Cameroon", "Internships in Bamenda", "Training programs", "Student events", "Internship management", "Intern fee and expense management"],
+    knowsAbout: ["Internships in Cameroon", "Internships in Bamenda", "Training programs", "Student events", "Internship management software", "Training centre management", "Intern attendance tracking", "Internship fee tracking", "Recruiting interns in Cameroon"],
   };
 }
 
@@ -115,6 +115,23 @@ export function faqLd(faqs: Faq[]) {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+}
+
+/** The company portal as a product, with what it does, for searches like "internship management software". */
+export function companySoftwareLd(features: { title: string; text: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Zigex for companies",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    url: `${SITE_URL}/for-companies`,
+    description: "Internship and training management software for companies and training centres in Cameroon.",
+    featureList: features.map((f) => f.title),
+    audience: { "@type": "BusinessAudience", audienceType: "Companies and training centres", geographicArea: { "@type": "Country", name: "Cameroon" } },
+    offers: { "@type": "Offer", price: 0, priceCurrency: "XAF" },
+    publisher: { "@id": ORG_ID },
   };
 }
 

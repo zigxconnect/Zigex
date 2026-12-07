@@ -68,7 +68,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose, user 
           ? [{ href: "/student/workspace", label: "My workspace", icon: LayoutDashboard, match: ["/student/workspace", "/intern/workspace"] }]
           : []),
         ...(user?.permissions?.isSupervisor
-          ? [{ href: `${ADMIN_APP_URL}/supervisor`, label: "Mentorship", icon: ShieldCheck, external: true }]
+          ? [{ href: `${ADMIN_APP_URL}/sign-in?as=supervisor`, label: "Supervisor dashboard", icon: ShieldCheck, external: true }]
           : []),
       ],
     },

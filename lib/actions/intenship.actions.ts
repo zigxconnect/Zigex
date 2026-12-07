@@ -91,8 +91,8 @@ export async function getInternshipWorkspaceData(applicationId?: string) {
       ? orEmpty("announcements", () => getAnnouncements(isProgram ? { programId: referenceId } : { internshipId: referenceId }), [])
       : [],
     internshipId
-      ? orEmpty("team", () => getInternshipTeam(internshipId), { fellowInterns: [], fellowSupervisors: [] })
-      : { fellowInterns: [], fellowSupervisors: [] },
+      ? orEmpty("team", () => getInternshipTeam(internshipId), { fellowInterns: [], fellowSupervisors: [], department: null })
+      : { fellowInterns: [], fellowSupervisors: [], department: null },
     // The weekly modules the company writes in the portal (GET /programs/{id}/content).
     isProgram && referenceId ? orEmpty("program content", () => getProgramContent(referenceId), []) : [],
   ]);
@@ -109,6 +109,7 @@ export async function getInternshipWorkspaceData(applicationId?: string) {
     unreadCount: announcements.filter((a) => a.is_read === false).length,
     fellowInterns: team.fellowInterns,
     fellowSupervisors: team.fellowSupervisors,
+    department: team.department,
     userWorkspaces,
     studentProfile,
     // Check-ins live on the daily logs now; derived for the attendance tracker.

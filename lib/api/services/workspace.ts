@@ -117,28 +117,29 @@ export async function getAnnouncements(scope: { internshipId?: string; programId
   return rows.map((a) => ({ ...a, author: a.author ?? { full_name: "Zigex Admin" } }));
 }
 
-type TeamMember = { full_name?: string; avatar_url?: string; username?: string; email?: string };
+type TeamMember = { id?: string; full_name?: string | null; first_name?: string | null; last_name?: string | null; avatar_url?: string; username?: string; email?: string };
 
 /** Fellow interns and supervisor, in the shape the workspace UI already renders. */
 export async function getInternshipTeam(internshipId: string) {
   const team = await whenAvailable(
     async () =>
-      (await serverApi.get<{ supervisor?: TeamMember | null; supervisors?: TeamMember[]; interns?: TeamMember[] }>(
+      (await serverApi.get<{ department?: string | null; supervisor?: TeamMember | null; supervisors?: TeamMember[]; interns?: TeamMember[] }>(
         `/internships/${enc(internshipId)}/team`
       )).data,
     null
   );
   const fellowInterns = (team?.interns ?? []).map((intern) => ({
+    id: intern.id,
     auth_user_id: intern.username ?? intern.full_name,
     isSameProgram: true,
     student_profiles: {
-      full_name: intern.full_name ?? "Member",
+      full_name: intern.full_name?.trim() || [intern.first_name, intern.last_name].filter(Boolean).join(" ") || intern.username || "Member",
       avatar_url: intern.avatar_url ?? "/default-avatar.svg",
       username: intern.username ?? null,
     },
   }));
   const fellowSupervisors = team?.supervisors ?? (team?.supervisor ? [team.supervisor] : []);
-  return { fellowInterns, fellowSupervisors };
+  return { fellowInterns, fellowSupervisors, department: team?.department ?? null };
 }
 
 async function write(call: () => Promise<unknown>): Promise<{ success: boolean; pending?: boolean }> {
