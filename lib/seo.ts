@@ -12,26 +12,30 @@ export const SITE_DESCRIPTION =
 /**
  * Title, description, canonical address, Open Graph and X tags in one go, so
  * a page never shows another page's share text (child pages otherwise inherit
- * the root layout's og:title). The share image comes from the nearest
- * opengraph-image file.
+ * the root layout's og:title). Setting openGraph
+ * drops the root's share image, so it is named here; pages with an
+ * opengraph-image file of their own pass ownImage.
  */
 export function pageMetadata({
   title,
   description,
   path,
   type = "website",
+  ownImage = false,
 }: {
   title: string;
   description: string;
   path: string;
   type?: "website" | "article" | "profile";
+  ownImage?: boolean;
 }): Metadata {
+  const images = ownImage ? undefined : [{ url: "/opengraph-image", width: 1200, height: 630, type: "image/png", alt: "Zigex: internships, programs and events in Cameroon" }];
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: path, siteName: SITE_NAME, type, locale: "en_US" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, url: path, siteName: SITE_NAME, type, locale: "en_US", ...(images && { images }) },
+    twitter: { card: "summary_large_image", title, description, ...(images && { images }) },
   };
 }
 

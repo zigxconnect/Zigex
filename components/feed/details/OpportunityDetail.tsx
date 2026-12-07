@@ -55,7 +55,7 @@ export async function opportunityMetadata(id: string) {
   const body = seoText((item as { description?: string }).description, 400).replace(new RegExp(`^${item.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*`, "i"), "");
   const description = seoText(`${lead} ${body}`) || `Apply for ${item.title} on Zigex.`;
   // /programs/<name> shows the same page inside the app; the public /feed/<name> address is the one to index and share.
-  return pageMetadata({ title: item.title, description, path: publicPostingPath(item), type: "article" });
+  return pageMetadata({ title: item.title, description, path: publicPostingPath(item), type: "article", ownImage: true });
 }
 
 /** The company's description often opens with its own <h1> repeating the title; the page already has one. */
