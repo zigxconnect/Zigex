@@ -53,7 +53,6 @@ export const metadata: Metadata = {
     "student internships",
     "tech training programs",
     "student events Cameroon",
-    "SEED Bamenda",
     "internship places in Bamenda",
     "internship management system Cameroon",
     "Zigex",

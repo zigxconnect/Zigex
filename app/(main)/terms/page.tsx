@@ -19,7 +19,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Zigex is run by <strong>SEED Inc</strong>, Mawa, Mile 6 Nkwen, Bamenda, Cameroon (&ldquo;SEED&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). These terms apply when you use zigexconnect.com or the Zigex app, as a student, a company or a visitor.
+          <strong>Zigex</strong> is based at Mawa, Mile 6 Nkwen, Bamenda, Cameroon (&ldquo;Zigex&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). These terms apply when you use zigexconnect.com or the Zigex app, as a student, a company or a visitor.
         </p>
         <p>
           By creating an account or using Zigex, you agree to these terms and to our <Link href="/privacy">Privacy Policy</Link>. If you don&apos;t agree, please don&apos;t use Zigex.
@@ -107,10 +107,10 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          You keep ownership of what you add to Zigex (your profile, documents, photos and answers). You give SEED permission to store, display and share it as needed to run Zigex, for example showing your public profile or sending your application to a company. This permission ends when you delete the content or your account, except where we must keep it for the periods in the <Link href="/privacy#how-long">Privacy Policy</Link>.
+          You keep ownership of what you add to Zigex (your profile, documents, photos and answers). You give Zigex permission to store, display and share it as needed to run Zigex, for example showing your public profile or sending your application to a company. This permission ends when you delete the content or your account, except where we must keep it for the periods in the <Link href="/privacy#how-long">Privacy Policy</Link>.
         </p>
         <p>Only post content you have the right to share. We may remove content that breaks these terms.</p>
-        <p>The Zigex name, logo and design belong to SEED. Don&apos;t use them without our permission.</p>
+        <p>The Zigex name, logo and design belong to us. Don&apos;t use them without our permission.</p>
       </>
     ),
   },
@@ -147,10 +147,10 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Zigex connects students with companies. The companies, not SEED, are responsible for the opportunities they publish, how they select applicants, and how they run internships, programs and events. We check companies before they get the verified badge, but we can&apos;t guarantee every opportunity.
+          Zigex connects students with companies. The companies, not Zigex, are responsible for the opportunities they publish, how they select applicants, and how they run internships, programs and events. We check companies before they get the verified badge, but we can&apos;t guarantee every opportunity.
         </p>
         <p>
-          To the extent the law allows, SEED isn&apos;t liable for indirect losses (such as lost earnings or opportunities) arising from your use of Zigex, or for what companies or other users do. Nothing in these terms limits rights you have by law that can&apos;t be limited.
+          To the extent the law allows, Zigex isn&apos;t liable for indirect losses (such as lost earnings or opportunities) arising from your use of Zigex, or for what companies or other users do. Nothing in these terms limits rights you have by law that can&apos;t be limited.
         </p>
       </>
     ),
@@ -178,7 +178,7 @@ const sections: LegalSection[] = [
     title: "Contact",
     body: (
       <p>
-        SEED Inc, Mawa, Mile 6 Nkwen, Bamenda, Cameroon. Email: <Mail />.
+        Zigex, Mawa, Mile 6 Nkwen, Bamenda, Cameroon. Email: <Mail />.
       </p>
     ),
   },

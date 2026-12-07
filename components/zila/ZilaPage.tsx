@@ -14,7 +14,7 @@ const HELPS = [
 
 const QUESTIONS = [
   "Which open internships match my skills?",
-  "Can you improve my answer for the SEED internship?",
+  "Can you improve my answer for this internship?",
   "What should I learn to become a backend developer?",
   "How do I write a good logbook entry?",
   "Is my profile ready for companies to read?",

@@ -102,7 +102,7 @@ export const Footer: React.FC = () => {
         <div className="pt-10 border-t border-white/10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-[#AFC0E6]">
             <div className="flex items-center gap-2">
-              <span>© {new Date().getFullYear()} SEED Inc. Zigex is a product of SEED Inc, Bamenda.</span>
+              <span>© {new Date().getFullYear()} Zigex. All rights reserved.</span>
             </div>
             <nav aria-label="Legal" className="flex gap-8">
               <Link href="/terms" className="hover:text-white transition-colors underline-offset-4 hover:underline">

@@ -35,8 +35,8 @@ export async function GET(
             return new NextResponse("Payment not found or not completed", { status: 403 });
         }
 
-        const companyName = receipt?.company?.company_name || enrollment?.companyName || "SEED INC";
-        const companyLogo = receipt?.company?.logo_url || enrollment?.companyLogoUrl || "/seedLogo.png";
+        const companyName = receipt?.company?.company_name || enrollment?.companyName || "Zigex";
+        const companyLogo = receipt?.company?.logo_url || enrollment?.companyLogoUrl || "/brand/logo.png";
 
         const name = receipt?.student_name || enrollment?.studentName || "Student";
         const programTitle = receipt?.program_title || enrollment?.programTitle || "Program";
