@@ -3,11 +3,15 @@ import Link from "next/link";
 import { LegalPage, type LegalSection } from "@/components/legal/LegalPage";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Privacy Policy",
-  description: "What personal information Zigex collects, who can see it, how long it's kept, and how to see, change or delete it.",
-  path: "/privacy",
-});
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Privacy Policy",
+    description: "What personal information Zigex collects, who can see it, how long it's kept, and how to see, change or delete it.",
+    path: "/privacy",
+  }),
+  // Open to everyone, but not listed by search engines.
+  robots: { index: false, follow: true },
+};
 
 const EMAIL = "zigexconnect.com@gmail.com";
 const Mail = () => <a href={`mailto:${EMAIL}`} className="break-all">{EMAIL}</a>;

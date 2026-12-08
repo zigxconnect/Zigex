@@ -14,7 +14,7 @@ export const revalidate = 3600;
 const KINDS: FeedKind[] = ["internships", "programs", "events"];
 
 /**
- * Public pages only: home, Explore, the search pages (internships in Bamenda…), about, privacy, every open opportunity
+ * Public pages only: home, Explore, the search pages (internships in Bamenda…), about, every open opportunity
  * (/feed/<name>, the shareable address), every company with one and every
  * student profile its owner made public.
  * Signed-in pages aren't listed; robots.txt keeps crawlers out of them.
@@ -29,8 +29,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...GUIDES.map((g) => ({ url: `${SITE_URL}${g.path}`, lastModified: new Date(g.updated), changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/for-companies`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/privacy`, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${SITE_URL}/terms`, changeFrequency: "yearly", priority: 0.2 },
   ];
 
   const lists = await Promise.allSettled(KINDS.map((kind) => listPublicFeed(kind)));
