@@ -6,7 +6,7 @@ New changes go under a top section `## 1.8.3 (2026-11-10)
 
 - **Sign-up codes:** if your verification code can't be emailed, Zigex tells you straight away (with "Send a new code" and Google as options) instead of leaving you waiting. Signing in before verifying sends you a fresh code, once.
 
-## Unreleased
+## 1.13.3 (2026-12-10)
 
 - **Safer sign-up:** a quick Cloudflare check stops bots from creating accounts. Most students won't notice it; if Cloudflare is unsure, you tick a box. Names must use letters.
 - **Students:** spam accounts no longer show in the student list.
