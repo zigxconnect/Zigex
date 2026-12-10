@@ -1,5 +1,6 @@
 import { SafeImg } from "@/components/SafeImg";
 import { usableImageUrl } from "@/lib/images";
+import { isPlausibleFullName } from "@/lib/security/names";
 
 /** Student directory helpers shared by the server page and the client list (no hooks). */
 
@@ -13,8 +14,13 @@ export type StudentRow = {
 
 export const UUID_LIKE = /^[0-9a-f-]{20,}$/i;
 
-/** Accounts that never finished sign-up have no name; they aren't shown as people. */
-export const isListable = (s: StudentRow) => Boolean(s.full_name && s.full_name.trim() && s.full_name !== "null");
+/**
+ * Accounts that never finished sign-up have no name; they aren't shown as people.
+ * Nor are spam accounts, whose "names" are ads with digits, emoji or links
+ * (the same rule sign-up now enforces, see lib/security/names.ts).
+ */
+export const isListable = (s: StudentRow) =>
+  Boolean(s.full_name && s.full_name.trim() && s.full_name !== "null" && isPlausibleFullName(s.full_name));
 
 /** "university of bamenda" → "University of Bamenda" (keeps acronyms like "UBa"). */
 export function tidySchool(raw?: string | null) {

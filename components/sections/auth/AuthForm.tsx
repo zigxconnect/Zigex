@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
@@ -9,7 +9,9 @@ import { z } from "zod";
 import { getReturnUrl } from "@/lib/utils/redirect";
 import { api } from "@/lib/api/browser-client";
 import { ApiClientError } from "@/lib/api/errors";
+import { isPlausibleName, NAME_MAX } from "@/lib/security/names";
 import { GoogleSignInButton } from "./GoogleSignInButton";
+import { TURNSTILE_SITE_KEY, TurnstileCheck, type TurnstileHandle } from "./TurnstileCheck";
 import {
   AuthFooter,
   AuthHeader,
@@ -35,9 +37,18 @@ const signInSchema = z.object({
 });
 
 // The backend needs firstName and lastName of at least 2 characters each.
+// Letters only (any alphabet, plus - ' .): the same rule the passthrough enforces against bots.
+const personName = (which: string) =>
+  z
+    .string()
+    .trim()
+    .min(2, { message: `Enter your ${which} name (2 letters or more).` })
+    .max(NAME_MAX, { message: `Keep your ${which} name under ${NAME_MAX} characters.` })
+    .refine((v) => isPlausibleName(v), { message: `Use letters only in your ${which} name.` });
+
 const signUpSchema = z.object({
-  firstName: z.string().trim().min(2, { message: "Enter your first name (2 letters or more)." }),
-  lastName: z.string().trim().min(2, { message: "Enter your last name (2 letters or more)." }),
+  firstName: personName("first"),
+  lastName: personName("last"),
   email,
   password: z
     .string()
@@ -216,6 +227,12 @@ function SignUpForm() {
   const router = useRouter();
   const { applying, href } = useAuthNext();
   const [error, setError] = useState<ReactNode>(null);
+  // Bot checks: the Turnstile token (when switched on) and the hidden honeypot field.
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaFailed, setCaptchaFailed] = useState(false);
+  const captcha = useRef<TurnstileHandle>(null);
+  const honeypot = useRef<HTMLInputElement>(null);
+  const waitingForCheck = Boolean(TURNSTILE_SITE_KEY) && !captchaToken;
 
   const {
     register,
@@ -234,9 +251,15 @@ function SignUpForm() {
   const onSubmit = async (data: SignUpData) => {
     setError(null);
     try {
-      await api.post("/auth/register/student", data);
+      await api.post("/auth/register/student", {
+        ...data,
+        website: honeypot.current?.value ?? "",
+        ...(captchaToken ? { turnstileToken: captchaToken } : {}),
+      });
       router.push(href("/verify-email", { email: data.email, sent: "1" }));
     } catch (err) {
+      // A Turnstile token works once: get a fresh one for the next try.
+      captcha.current?.reset();
       // Account saved, but the code couldn't be emailed: the code screen explains and lets them ask again.
       if (err instanceof ApiClientError && err.status === 503 && err.code === "CODE_EMAIL_FAILED") {
         router.push(href("/verify-email", { email: data.email, failed: "1" }));
@@ -353,8 +376,28 @@ function SignUpForm() {
           )}
         </Field>
 
-        <SubmitButton busy={isSubmitting} busyLabel="Creating account…">
-          Create account
+        {/* Honeypot: hidden from people and screen readers; bots fill every field. */}
+        <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+          <label>
+            Website
+            <input ref={honeypot} type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+          </label>
+        </div>
+
+        <TurnstileCheck
+          ref={captcha}
+          onToken={(t) => {
+            setCaptchaToken(t);
+            if (t) setCaptchaFailed(false);
+          }}
+          onError={() => setCaptchaFailed(true)}
+        />
+        {captchaFailed && (
+          <FormAlert tone="error">We couldn&apos;t check your browser. Refresh the page, or turn off any ad blocker for Zigex, then try again.</FormAlert>
+        )}
+
+        <SubmitButton busy={isSubmitting} busyLabel="Creating account…" disabled={waitingForCheck}>
+          {waitingForCheck && !captchaFailed ? "Checking your browser…" : "Create account"}
         </SubmitButton>
 
         <p className="-mt-1 text-[13px] leading-relaxed text-[#7B869C]">

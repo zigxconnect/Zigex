@@ -2,6 +2,8 @@
 
 What the student app still needs from the backend. Update this file as items are fixed; delete an item once it ships (git history keeps the record).
 
+**Urgent (10 December 2026):** [2026-12-10-bot-signups.md](./2026-12-10-bot-signups.md): bots create student accounts straight through the public API; refuse sign-ups without `X-Signup-Key`, validate names, delete the spam accounts.
+
 **New (27 October 2026):** [2026-10-27-student-ux-requests.md](./2026-10-27-student-ux-requests.md): applying again after withdrawing, public profiles, profile saving, workspace, push on sign-out, deadlines.
 
 **Course content (27 October 2026):** [2026-10-27-course-content.md](./2026-10-27-course-content.md): rsvp_confirmed can't read content, drafts and paid-only modules leak, internships have no curriculum endpoint, updates notify nobody.

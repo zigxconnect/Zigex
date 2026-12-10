@@ -49,6 +49,8 @@ Collect these before Step 4 and Step 7. **Public** values are safe to share and 
 | `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY`, `EMAILJS_PRIVATE_KEY` | Secret | EmailJS dashboard (the private key is under Account → API keys) | Both `.env` files |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Secret | resend.com → API Keys; `EMAIL_FROM` is an address on a domain verified in Resend | Both `.env` files |
 | `SANITY_WEBHOOK_SECRET` | Secret | sanity.io/manage → API → Webhooks → the webhook pointing at `/api/sanity/revalidate` | Both `.env` files |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Public / Secret | Cloudflare dashboard → Turnstile → Add widget (hostnames `zigexconnect.com`, `dev.zigexconnect.com`, `localhost`; mode Managed). Set both or neither: with only the secret, every sign-up is refused. | Site key: GitHub Variables (repository). Secret: both `.env` files |
+| `BACKEND_SIGNUP_KEY` | Secret | A long random value agreed with the backend team; sent as `X-Signup-Key` on sign-ups that passed the bot checks (see `docs/backend/2026-12-10-bot-signups.md`) | Both `.env` files |
 | `WHATSAPP_API_URL`, `WHATSAPP_API_KEY`, `WHATSAPP_INSTANCE` | Secret (optional) | The WhatsApp messaging provider's dashboard | Both `.env` files |
 
 Two values must match other systems, or features fail quietly:
@@ -311,6 +313,7 @@ In the repository: **Settings**.
 | `NEXT_PUBLIC_SANITY_DATASET` | `production` |
 | `NEXT_PUBLIC_ADMIN_APP_URL` | `https://admin.zigexconnect.com` |
 | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | the Google OAuth web client ID |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile **site** key (bot check on sign-up) |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | the VAPID **public** key (same pair as the backend) |
 | `NEXT_PUBLIC_EMAILJS_SERVICE_ID` | EmailJS service ID |
 | `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` | EmailJS public key |

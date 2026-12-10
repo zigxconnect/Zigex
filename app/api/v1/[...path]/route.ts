@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { API_PREFIX, BACKEND_URL, DEFAULT_TIMEOUT_MS, UPLOAD_TIMEOUT_MS } from "@/lib/api/config";
 import { clearAccessToken, getAccessToken, setAccessToken } from "@/lib/api/session";
+import { guardStudentSignup } from "@/lib/security/signup-guard";
 
 /**
  * Same-origin passthrough to the standalone backend.
@@ -15,6 +16,9 @@ import { clearAccessToken, getAccessToken, setAccessToken } from "@/lib/api/sess
 
 // Endpoints whose successful response carries data.token.
 const TOKEN_ISSUING_PATHS = new Set(["auth/login", "auth/verify-email", "auth/reset-password", "auth/google"]);
+
+// Student sign-up: checked for bots before it is forwarded.
+const SIGNUP_PATH = "auth/register/student";
 
 // Long-lived streams that must not get the request timeout.
 const STREAMING_PATHS = new Set(["events/stream"]);
@@ -42,13 +46,28 @@ async function handler(req: NextRequest, { params }: RouteContext) {
   if (clientIp) headers.set("X-Forwarded-For", clientIp);
 
   const hasBody = req.method !== "GET" && req.method !== "HEAD";
+  let body: ArrayBuffer | string | undefined = hasBody ? await req.arrayBuffer() : undefined;
+
+  // Bot checks before a student account is created (honeypot, names, Turnstile, rate limit).
+  if (path === SIGNUP_PATH && req.method === "POST") {
+    // X-Real-IP is set by our Nginx from the connection itself; X-Forwarded-For can be forged by the client.
+    const guard = await guardStudentSignup(body as ArrayBuffer, req.headers.get("x-real-ip"));
+    if (!guard.ok) {
+      const { status, code, message } = guard.refusal;
+      return NextResponse.json({ success: false, error: { code, message } }, { status });
+    }
+    body = guard.body;
+    headers.set("content-type", "application/json");
+    // Lets the backend refuse sign-ups that didn't come through these checks.
+    if (process.env.BACKEND_SIGNUP_KEY) headers.set("X-Signup-Key", process.env.BACKEND_SIGNUP_KEY);
+  }
 
   let upstream: Response;
   try {
     upstream = await fetch(target, {
       method: req.method,
       headers,
-      body: hasBody ? await req.arrayBuffer() : undefined,
+      body,
       cache: "no-store",
       redirect: "manual",
       // Server-sent events stay open; the browser's EventSource closes them.
