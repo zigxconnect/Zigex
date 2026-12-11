@@ -4,6 +4,8 @@
  */
 export const TAGLINE = "Bridging the gap between talent and real world opportunities";
 export const FOUNDED = "2024";
+/** Students on Zigex, as the team publishes it (December 2026). Update here only. */
+export const STUDENT_COUNT = "800+";
 
 export const FOUNDER = {
   name: "Mazwewoh John Brindi",

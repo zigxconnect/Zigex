@@ -103,6 +103,17 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-info: var(--info);
+
+  /* Landing page tokens: roles in DESIGN.md. */
+  --font-display: var(--font-anton), "Arial Narrow", Impact, sans-serif;
+  --color-lp-blue: #155DFC;
+  --color-lp-blue-deep: #0F3FB8;
+  --color-lp-ink: #0B1B3F;
+  --color-lp-slate: #4A5670;
+  --color-lp-sky: #C9D6F2;
+  --color-lp-line: #DCE5F5;
+  --color-lp-mist: #F3F7FF;
+  --color-lp-sun: #FFD23F;
 }
 
 @layer base {

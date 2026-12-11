@@ -47,15 +47,15 @@ export function SiteHeader() {
           <span className="font-heading text-xl font-bold tracking-tight text-[#0B1B3F]">Zigex</span>
         </Link>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-5 md:flex lg:gap-8">
           <nav aria-label="Main">
-            <ul className="flex items-center gap-7">
+            <ul className="flex items-center gap-5 lg:gap-7">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
                     aria-current={isActive(link.href) ? "page" : undefined}
-                    className={`text-[15px] font-medium transition-colors hover:text-[#0B1B3F] ${
+                    className={`whitespace-nowrap text-[15px] font-medium transition-colors hover:text-[#0B1B3F] ${
                       isActive(link.href) ? "text-[#0B1B3F]" : "text-[#4A5670]"
                     }`}
                   >

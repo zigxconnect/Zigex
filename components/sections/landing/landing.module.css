@@ -1,0 +1,65 @@
+/*
+ * Landing page motion support (DESIGN.md "Motion"). The animation itself is
+ * GSAP, in LandingMotion.tsx and the small client parts. This file only:
+ * - hides what the hero intro reveals, but only while the page's inline
+ *   script has set data-lp-motion on <html> (motion allowed, JS running);
+ *   the script removes it after 2.5s if GSAP never starts, so nothing stays
+ *   hidden;
+ * - shapes the ticker's soft edges.
+ */
+
+:global([data-lp-motion]) .heroHide {
+  visibility: hidden;
+}
+
+/* The blue panels over the hero photo exist only for the intro. */
+.slices {
+  display: none;
+}
+:global([data-lp-motion]) .slices {
+  display: flex;
+}
+
+/*
+ * "The job hunt, sorted": panels stack on phones and sit in a 2 x 2 grid on
+ * desktop. LandingMotion sets data-mode="scroll" on the track (desktop with
+ * motion only) to lay them in one row that it scrolls sideways while pinned.
+ */
+.huntPin {
+  padding-block: 2.5rem 5rem;
+}
+.huntTrack {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 1024px) {
+  .huntPin {
+    padding-block: 4rem 7rem;
+  }
+  .huntTrack {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .huntTrack[data-mode="scroll"] {
+    display: flex;
+    width: max-content;
+    max-width: none;
+    margin: 0;
+    padding-inline: max(2rem, calc((100vw - 72rem) / 2 + 2rem));
+  }
+  .huntPin:has(> [data-mode="scroll"]) {
+    display: flex;
+    align-items: center;
+    height: 100vh;
+    padding-block: 0;
+  }
+  [data-mode="scroll"] > .huntPanel {
+    width: min(76vw, 980px);
+    height: min(72vh, 600px);
+    flex-shrink: 0;
+  }
+}
+
+.ticker {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}

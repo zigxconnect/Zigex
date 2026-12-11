@@ -41,8 +41,9 @@ export async function HeroOpportunity() {
   return (
     <Link
       href={publicPostingPath(item)}
-      className="relative -mt-10 ml-4 mr-4 block rounded-2xl border border-[#DCE5F5] bg-white p-3.5 shadow-[0_12px_32px_-12px_rgba(11,27,63,0.25)] transition-shadow hover:shadow-[0_16px_36px_-12px_rgba(11,27,63,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155DFC] sm:ml-auto sm:mr-6 sm:max-w-[320px] lg:absolute lg:-bottom-14 lg:left-6 lg:m-0 lg:w-[300px]"
+      className="relative -mt-12 ml-4 mr-4 block rounded-[20px] bg-white p-4 text-left shadow-[0_16px_40px_-16px_rgba(11,27,63,0.45)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-lp-sun sm:ml-auto sm:mr-6 sm:max-w-[320px] lg:absolute lg:-bottom-10 lg:-left-16 lg:m-0 lg:w-[300px]"
     >
+      <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-lp-slate">Next deadline</p>
       <div className="flex items-start gap-3">
         {/* The company's initial, with its logo over it once (and if) the logo loads. */}
         <span aria-hidden="true" className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#155DFC] font-heading text-base font-bold text-white ring-1 ring-[#EEF2FA]">
