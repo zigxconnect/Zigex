@@ -1,8 +1,8 @@
 import { Anton } from "next/font/google";
 
 /**
- * The landing page's display face (DESIGN.md). Loaded here, not in the root
- * layout, so only the landing page downloads it.
+ * The display face (DESIGN.md), for the landing page and the /feed header.
+ * Loaded by those pages, not the root layout, so other pages skip it.
  */
 export const anton = Anton({
   weight: "400",

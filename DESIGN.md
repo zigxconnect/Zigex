@@ -69,7 +69,7 @@ No gradients on text, no glass, no purple.
 
 ## Motion
 
-Loud on purpose, GSAP (core, ScrollTrigger, SplitText, DrawSVG), loaded only by the
+Loud on purpose, GSAP (core, ScrollTrigger, SplitText, DrawSVG, Flip), loaded only by the
 landing page. Code: `components/sections/landing/motion/`. Sections carry
 `data-*` hooks; `LandingMotion.tsx` animates them.
 
@@ -81,7 +81,7 @@ landing page. Code: `components/sections/landing/motion/`. Sections carry
 | Ticker | Endless strip that races, reverses and leans with scroll speed; pauses under the mouse | `TickerLoop.tsx` |
 | The job hunt | Desktop: pinned, the four panels scroll sideways and each illustration turns and grows as it passes. Phone: panels stack. Both: lines draw in, parts pop, art floats, the tag swings | `data-hunt*`, `data-draw`, `data-pop`, `data-float`, `data-swing` |
 | Headlines | Letters rise out of their lines when they reach the screen | `data-split` |
-| Opportunity cards | Deal in a row at a time; tilt in 3D towards the mouse | `RevealGrid.tsx` |
+| Opportunity board | Dark stage, newest item featured large. Cards deal in tilted and settle; the filter chips re-lay the grid with Flip (cards glide, leavers shrink away) | `LandingFeed.tsx` |
 | How it works | Numerals slam in from the left, text from the right; the phone tilts with scroll and wipes from the list to an opportunity page at step 2 | `data-step*`, `data-phone*` |
 | For companies | The dark band opens as a circle from the bottom; points slide in | `data-reveal-circle`, `data-point` |
 | Mission | The statement lights up word by word with scroll | `data-scrub-words` |

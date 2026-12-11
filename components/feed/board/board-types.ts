@@ -143,6 +143,9 @@ export function postedAgo(date: string | null) {
 export const FEED_GRID =
   "-mx-4 grid gap-2 bg-[#EEF2FA] sm:mx-0 sm:grid-cols-2 sm:gap-5 sm:bg-transparent xl:grid-cols-3";
 
+/** The /feed grid of poster cards: one column on phones, two, then three. */
+export const POSTER_GRID = "grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3";
+
 /**
  * A section of an opportunity page. Phones: a full-width band under a thick
  * grey divider (like a social app's post page). Tablet and up: no extra styling.

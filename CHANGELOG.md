@@ -4,6 +4,10 @@ What changed for students in each release. Newest first. Versions follow [semant
 
 New changes go under a top section `## Unreleased`. Releasing (GitHub Actions → Release) turns it into the version and date; see [docs/setup/deploy.md](./docs/setup/deploy.md).
 
+## Unreleased
+
+- **Opportunities:** a new look on the home page and the Opportunities page. Each card shows its flyer, its type and how many days are left to apply. Filter by type and the cards move into place; empty filters are hidden.
+
 ## 1.14.0 (2026-12-11)
 
 - **New home page:** a bolder design that shows real opportunities first, the organisations with opportunities on Zigex, and what you can find, from internships and training to events and remote roles.

@@ -13,16 +13,15 @@
 
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { publicPostingPath } from "@/lib/postings";
 import { OpportunityBoard } from "@/components/feed/board/OpportunityBoard";
-import { OpportunityCardSkeleton } from "@/components/feed/board/OpportunityCard";
+import { PosterCardSkeleton } from "@/components/feed/board/PosterCard";
 import { BoardRail } from "@/components/feed/board/BoardRail";
 import { StudentRail, type ApplicationsSummary, type ProfileStrength } from "@/components/feed/board/StudentRail";
 import { listApplications } from "@/lib/api/services/applications";
 import { getMyProfile } from "@/lib/api/services/profile";
 import { applicationKind, targetId, toApplicationStatus } from "@/lib/api/applications-shape";
-import { FEED_GRID, fromOutsourced, toBoardItem, type BoardItem } from "@/components/feed/board/board-types";
+import { POSTER_GRID, fromOutsourced, toBoardItem, type BoardItem } from "@/components/feed/board/board-types";
 import { listAllOutsourced } from "@/lib/api/services/outsourced";
 import { listPublicFeed, type FeedKind } from "@/lib/api/services/feed";
 import { pageMetadata } from "@/lib/seo";
@@ -32,6 +31,8 @@ import { getOptionalAuth } from "@/lib/utils/auth-context";
 import { festiveGreeting, festiveMoment, recapYear } from "@/lib/festive";
 import { SITE_URL } from "@/lib/seo";
 import { YearRecap, type YearRecapData } from "@/components/festive/YearRecap";
+import { anton } from "@/components/sections/landing/landing-fonts";
+import { displayL, eyebrow } from "@/components/sections/landing/landing-ui";
 import type { ApplicationRow } from "@/lib/api/applications-shape";
 
 export const metadata: Metadata = pageMetadata({
@@ -61,29 +62,68 @@ async function loadBoardItems(): Promise<{ items: BoardItem[]; failed: boolean }
   return { items, failed: results.every((r) => r.status === "rejected") };
 }
 
-async function Board({ searchInHeader }: { searchInHeader: boolean }) {
+/** Signed out, the page title sits on the board's ink stage, above the search. */
+function Intro() {
+  return (
+    <div className="max-w-3xl">
+      <p className={`${eyebrow} text-lp-sun`}>Open now</p>
+      <h1 className={`${displayL} mt-3 text-white`}>Opportunities</h1>
+      <p className="mt-4 text-lg leading-relaxed text-lp-sky">
+        Internships, programs and events from companies in Bamenda and across Cameroon, plus fellowships and summits worldwide.
+      </p>
+    </div>
+  );
+}
+
+async function Board({ signedIn }: { signedIn: boolean }) {
   const { items, failed } = await loadBoardItems();
   if (failed) {
     return (
-      <div className="rounded-2xl bg-[#F3F7FF] px-6 py-12 text-center ring-1 ring-[#DCE5F5]">
+      <div className="space-y-6">
+        {!signedIn && (
+          <div className="rounded-[28px] bg-lp-ink px-5 py-8 sm:px-10 sm:py-12">
+            <Intro />
+          </div>
+        )}
+      <div className="rounded-[24px] bg-lp-mist px-6 py-12 text-center ring-1 ring-lp-line">
         <p className="font-heading text-lg font-semibold text-[#0B1B3F]">Opportunities couldn&apos;t load.</p>
         <p className="mt-1 text-[15px] text-[#4A5670]">The server is slow to respond. Refresh the page in a moment.</p>
+      </div>
       </div>
     );
   }
   // Signed in, the top bar search drives the board on wider screens.
-  return <OpportunityBoard items={items} searchInHeader={searchInHeader} />;
+  return <OpportunityBoard items={items} searchInHeader={signedIn} intro={signedIn ? undefined : <Intro />} />;
 }
 
 /** Same footprint as the loaded board, so the page doesn't jump. */
-function BoardSkeleton() {
+function BoardSkeleton({ signedIn }: { signedIn: boolean }) {
   return (
     <div aria-busy="true" aria-label="Loading opportunities">
-      <div className="h-[196px] rounded-2xl bg-[#F8FAFF] ring-1 ring-[#DCE5F5] motion-safe:animate-pulse" />
-      <div className="mt-6 h-4 w-40 rounded bg-[#EEF2FA]" />
-      <div className={`mt-3 ${FEED_GRID}`}>
+      {signedIn ? (
+        <div className="space-y-3">
+          <div className="h-14 rounded-full bg-lp-mist md:hidden" />
+          <div className="flex gap-2">
+            {[64, 110, 96].map((w) => (
+              <div key={w} className="h-11 rounded-full bg-lp-mist" style={{ width: w }} />
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="rounded-[28px] bg-lp-ink px-5 py-8 sm:px-10 sm:py-12">
+          <Intro />
+          <div className="mt-8 h-14 max-w-3xl rounded-full bg-white/90" />
+          <div className="mt-6 flex gap-2">
+            {[64, 110, 96].map((w) => (
+              <div key={w} className="h-11 rounded-full bg-white/10" style={{ width: w }} />
+            ))}
+          </div>
+        </div>
+      )}
+      <div className="mt-8 h-4 w-40 rounded bg-lp-mist" />
+      <div className={`mt-4 ${POSTER_GRID}`}>
         {Array.from({ length: 6 }, (_, i) => (
-          <OpportunityCardSkeleton key={i} flushOnMobile />
+          <PosterCardSkeleton key={i} />
         ))}
       </div>
     </div>
@@ -192,9 +232,8 @@ export default async function FeedPage() {
   const firstName = user?.name ? user.name.split(" ")[0] : undefined;
 
   return (
-    // No side padding of its own on phones: the shell already gives 16px, and the
-    // card grid stretches past it to the screen edges (FEED_GRID).
-    <div className="mx-auto w-full max-w-[1600px] pb-16 sm:px-6 lg:px-8">
+    // No side padding of its own on phones: the shell already gives 16px.
+    <div className={`${anton.variable} mx-auto w-full max-w-[1600px] pb-16 sm:px-6 lg:px-8`}>
       {isAuthenticated ? (
         <header className="mb-6">
           <h1 className="font-heading text-[28px] font-bold leading-tight tracking-tight text-[#0B1B3F]">
@@ -202,21 +241,7 @@ export default async function FeedPage() {
           </h1>
           <p className="mt-1 text-base text-[#4A5670]">{statusLine(applications)}</p>
         </header>
-      ) : (
-        <header className="mb-8">
-          <h1 className="font-heading text-3xl font-bold tracking-tight text-[#0B1B3F] sm:text-4xl">Opportunities</h1>
-          <p className="mt-2 text-lg text-[#4A5670]">
-            Open internships, programs and events from companies in Bamenda and across Cameroon.
-          </p>
-          <p className="mt-1 text-[15px] text-[#4A5670]">
-            Summits, foreign programs and fellowships are in{" "}
-            <Link href="/opportunities" className="font-semibold text-[#155DFC] hover:underline">
-              More opportunities
-            </Link>
-            .
-          </p>
-        </header>
-      )}
+      ) : null}
 
 
       <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_260px]">
@@ -227,8 +252,8 @@ export default async function FeedPage() {
               <RecommendedPicks />
             </Suspense>
           )}
-          <Suspense fallback={<BoardSkeleton />}>
-            <Board searchInHeader={isAuthenticated} />
+          <Suspense fallback={<BoardSkeleton signedIn={isAuthenticated} />}>
+            <Board signedIn={isAuthenticated} />
           </Suspense>
         </section>
         <aside className="min-w-0">
