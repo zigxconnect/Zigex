@@ -2,9 +2,11 @@
 
 What changed for students in each release. Newest first. Versions follow [semantic versioning](https://semver.org): patch for fixes, minor for new features, major for breaking changes.
 
-New changes go under a top section `## 1.8.3 (2026-11-10)
+New changes go under a top section `## Unreleased`. Releasing (GitHub Actions → Release) turns it into the version and date; see [docs/setup/deploy.md](./docs/setup/deploy.md).
 
-- **Sign-up codes:** if your verification code can't be emailed, Zigex tells you straight away (with "Send a new code" and Google as options) instead of leaving you waiting. Signing in before verifying sends you a fresh code, once.
+## Unreleased
+
+- **New home page:** a bolder design that shows real opportunities first, the organisations with opportunities on Zigex, and what you can find, from internships and training to events and remote roles.
 
 ## 1.13.3 (2026-12-10)
 
@@ -58,6 +60,10 @@ New changes go under a top section `## 1.8.3 (2026-11-10)
 ## 1.9.0 (2026-11-17)
 
 - Fixes and small improvements.
+
+## 1.8.3 (2026-11-10)
+
+- **Sign-up codes:** if your verification code can't be emailed, Zigex tells you straight away (with "Send a new code" and Google as options) instead of leaving you waiting. Signing in before verifying sends you a fresh code, once.
 
 ## 1.8.2 (2026-11-09)
 
