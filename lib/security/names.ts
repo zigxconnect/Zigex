@@ -18,6 +18,8 @@ export function isPlausibleName(raw: string | null | undefined, max = NAME_MAX):
   if (!NAME.test(name)) return false;
   // "aaaaaa", "....": no real name repeats one character five times in a row.
   if (/(.)\1{4,}/u.test(name)) return false;
+  // "site.com", "www.x": a dot joined to a word is a web address ("J.R." and "St. Clair" are fine).
+  if (/\p{L}\.\p{L}{2,}/u.test(name)) return false;
   return true;
 }
 
