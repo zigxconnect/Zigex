@@ -4,6 +4,11 @@ What changed for students in each release. Newest first. Versions follow [semant
 
 New changes go under a top section `## Unreleased`. Releasing (GitHub Actions → Release) turns it into the version and date; see [docs/setup/deploy.md](./docs/setup/deploy.md).
 
+## 1.16.1 (2026-12-17)
+
+- **Applications:** very long answers no longer stop an internship application from sending.
+- **Emails:** companies are now emailed when a student applies to their internship (Zigex sends it); program and event emails are unchanged.
+
 ## 1.16.0 (2026-12-17)
 
 - **Français :** switch the site between English and French with the EN | FR button at the top of every page. Your choice is remembered.

@@ -110,7 +110,7 @@ const handleInternshipApplication = async (applicant: Applicant, formData: FormD
       duration_months: durationMonths(text(formData, "duration") ?? null),
       expectations: text(formData, "expectations"),
       comments: joinComments(["Preferred duration", formData.get("duration")]),
-    });
+    }, { sendsOwnEmails: true });
   } catch (error) {
     const { error: message, status } = applicationErrorResponse(error, "Failed to submit internship application.");
     return fail(message, status);
@@ -167,7 +167,7 @@ const handleProgramApplication = async (applicant: Applicant, formData: FormData
       level: text(formData, "level"),
       // Also in comments until the backend confirms it stores `level`.
       comments: joinComments(["Level", formData.get("level")], ["", formData.get("comments")]),
-    });
+    }, { sendsOwnEmails: true });
   } catch (error) {
     const { error: message, status } = applicationErrorResponse(error, "Failed to submit program application.");
     return fail(friendlyMessage(message, "program"), status);
@@ -204,7 +204,7 @@ const handleEventRSVP = async (applicant: Applicant, formData: FormData) => {
       expectations: text(formData, "expectations"),
       rsvp_status: text(formData, "rsvp_status") ?? "going",
       comments: text(formData, "comments"),
-    });
+    }, { sendsOwnEmails: true });
   } catch (error) {
     const { error: message, status } = applicationErrorResponse(error, "Failed to submit RSVP.");
     return fail(friendlyMessage(message, "event"), status);

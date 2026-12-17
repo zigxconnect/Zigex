@@ -57,7 +57,9 @@ export async function POST(request: Request) {
       form.comment && `Note: ${form.comment}`,
     ]
       .filter(Boolean)
-      .join("\n");
+      .join("\n")
+      // The backend refuses comments over 2000 characters; the full answers also go in their own fields.
+      .slice(0, 2000);
 
     try {
       const application = await createApplication({

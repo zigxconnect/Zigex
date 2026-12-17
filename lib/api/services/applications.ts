@@ -94,9 +94,18 @@ export async function findApplicationFor(postingId: string): Promise<Application
   }
 }
 
-export async function createApplication(input: CreateApplicationInput): Promise<ApplicationRow> {
+/**
+ * The backend emails the student, the company and the Zigex inboxes for each new
+ * application. `sendsOwnEmails`: the caller sends those emails itself
+ * (app/api/students/applications), so the backend must not send copies.
+ */
+export async function createApplication(
+  input: CreateApplicationInput,
+  { sendsOwnEmails = false }: { sendsOwnEmails?: boolean } = {}
+): Promise<ApplicationRow> {
+  const options = sendsOwnEmails ? { headers: { "X-Zigex-Client": "web" } } : undefined;
   try {
-    const res = await serverApi.post<ApplicationRow>("/applications", input);
+    const res = await serverApi.post<ApplicationRow>("/applications", input, options);
     return res.data;
   } catch (error) {
     const hasSpecFields = SPEC_APPLICATION_FIELDS.some((key) => input[key] !== undefined);
@@ -109,7 +118,7 @@ export async function createApplication(input: CreateApplicationInput): Promise<
     for (const key of SPEC_APPLICATION_FIELDS) delete legacy[key];
     console.warn(`[applications] backend rejected spec'd fields (${(error as ApiClientError).message}); retrying without them`);
     try {
-      const res = await serverApi.post<ApplicationRow>("/applications", legacy);
+      const res = await serverApi.post<ApplicationRow>("/applications", legacy, options);
       return res.data;
     } catch (retryError) {
       if (retryError instanceof ApiClientError) {
