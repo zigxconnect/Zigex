@@ -23,6 +23,8 @@ const ALLOWED_NEXT_PREFIXES = [
   "/company",
   // A QR poster scanned with the phone camera while signed out: check in after signing in.
   "/attendance",
+  // The mobile app's "Continue with Google": back to the confirm page after signing in.
+  "/app-sign-in",
 ];
 
 /**

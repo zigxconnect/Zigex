@@ -10,7 +10,8 @@ const PUSH_CLEANUP_MS = 4_000;
  * backend): on a shared or cybercafé phone, the next person must not get the
  * previous student's notifications. Then ends the session and goes home.
  */
-export async function signOut(): Promise<void> {
+/** `to`: where to go afterwards (a path on this site); home by default. */
+export async function signOut(to = "/"): Promise<void> {
   const cleanup = (async () => {
     const reg = await navigator.serviceWorker?.getRegistration();
     const sub = await reg?.pushManager.getSubscription();
@@ -27,5 +28,5 @@ export async function signOut(): Promise<void> {
     // Storage blocked: nothing to clear.
   }
   await api.post("/auth/logout").catch(() => undefined);
-  window.location.href = "/";
+  window.location.href = typeof to === "string" && to.startsWith("/") && !to.startsWith("//") ? to : "/";
 }
