@@ -85,18 +85,21 @@ export function PosterCard({ item, headingLevel = 3 }: { item: BoardItem; headin
             <kind.icon className="h-14 w-14 text-white/60" />
           </div>
         )}
-        <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[13px] font-bold uppercase tracking-[0.06em] shadow-sm ${kind.badge}`}>
-          {item.typeLabel ?? kind.label}
-        </span>
-        {due && (
-          <span
-            className={`absolute right-3 top-3 rounded-full px-3 py-1 text-[13px] font-bold shadow-sm ${
-              due.urgent ? "bg-[#C2410C] text-white" : due.closed ? "bg-lp-ink/80 text-white" : "bg-white text-lp-ink"
-            }`}
-          >
-            {due.text}
+        {/* One row that wraps, so longer labels (French) stack instead of overlapping. */}
+        <div className="absolute inset-x-3 top-3 flex flex-wrap items-start justify-between gap-2">
+          <span className={`rounded-full px-3 py-1 text-[13px] font-bold uppercase tracking-[0.06em] shadow-sm ${kind.badge}`}>
+            {item.typeLabel ?? kind.label}
           </span>
-        )}
+          {due && (
+            <span
+              className={`ml-auto rounded-full px-3 py-1 text-[13px] font-bold shadow-sm ${
+                due.urgent ? "bg-[#C2410C] text-white" : due.closed ? "bg-lp-ink/80 text-white" : "bg-white text-lp-ink"
+              }`}
+            >
+              {due.text}
+            </span>
+          )}
+        </div>
       </div>
 
       <div className="flex flex-1 flex-col p-5 group-data-[featured=true]/card:lg:flex-none group-data-[featured=true]/card:lg:p-7">

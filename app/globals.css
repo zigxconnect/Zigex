@@ -373,3 +373,28 @@ body {
   background: none !important;
   box-shadow: none !important;
 }
+
+/* French (translated) pages. Google wraps each translated sentence in <font>
+   tags; inside a flex row those became separate columns ("Gratuit pour les
+   étudiants. | Plus de 800 | …"). display: contents lays the text out as if
+   the tags weren't there, exactly like the English. French words are also
+   longer, so the giant display headings shrink a little on phones instead of
+   splitting words ("PROFESSIONNELL / E"). English pages are not affected. */
+html.translated-ltr font,
+html.translated-rtl font {
+  display: contents;
+}
+html.translated-ltr .font-display,
+html.translated-ltr .font-heading {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+@media (max-width: 639px) {
+  html.translated-ltr h1.font-display,
+  html.translated-ltr h2.font-display {
+    font-size: clamp(2.25rem, 10.5vw, 3.25rem);
+  }
+  html.translated-ltr h3.font-display {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+  }
+}

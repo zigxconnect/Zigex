@@ -4,6 +4,12 @@ What changed for students in each release. Newest first. Versions follow [semant
 
 New changes go under a top section `## Unreleased`. Releasing (GitHub Actions → Release) turns it into the version and date; see [docs/setup/deploy.md](./docs/setup/deploy.md).
 
+## 1.17.0 (2026-12-17)
+
+- **Zigex app:** students can sign in to the Zigex mobile app with Google (or email) through the website.
+- **Français :** pages fit phone screens in French: long words no longer split in big headings, and short lines no longer break into columns.
+- **Opportunities:** the type and closing-date labels on a card no longer overlap on small phones.
+
 ## 1.16.1 (2026-12-17)
 
 - **Applications:** very long answers no longer stop an internship application from sending.
