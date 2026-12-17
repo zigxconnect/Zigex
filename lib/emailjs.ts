@@ -114,7 +114,7 @@ export const sendApplicationConfirmation = async (params: {
         opportunity_type: opportunityType,
         company_name: companyName,
         status_badge: isRSVP ? "CONFIRMED" : "UNDER REVIEW",
-        status_color: isRSVP ? "#10B981" : "#3B82F6",
+        status_color: isRSVP ? "#10B981" : "#155DFC",
         cta_text: "View My Applications",
         // ... (inside sendApplicationConfirmation)
         cta_link: "https://zigexconnect.com/dashboard/applied-internships",

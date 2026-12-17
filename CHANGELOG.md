@@ -4,6 +4,11 @@ What changed for students in each release. Newest first. Versions follow [semant
 
 New changes go under a top section `## Unreleased`. Releasing (GitHub Actions → Release) turns it into the version and date; see [docs/setup/deploy.md](./docs/setup/deploy.md).
 
+## 1.16.0 (2026-12-17)
+
+- **Français :** switch the site between English and French with the EN | FR button at the top of every page. Your choice is remembered.
+- **Colours:** every blue on the site, and in Zigex emails, now matches the Zigex logo.
+
 ## 1.15.1 (2026-12-16)
 
 - **Sign-up:** names that look like web addresses are refused.

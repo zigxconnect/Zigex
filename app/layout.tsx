@@ -15,6 +15,7 @@ import { FOUNDER } from "@/lib/about-zigex";
 import { InstallPromptCatcher } from "@/components/providers/InstallPromptCatcher";
 import { InstallAppBanner } from "@/components/providers/InstallAppBanner";
 import { BrokenImageGuard } from "@/components/providers/BrokenImageGuard";
+import { TranslatorBoot } from "@/components/i18n/TranslatorBoot";
 
 const inter = Inter({
 
@@ -108,6 +109,7 @@ export default function RootLayout({
         <InstallPromptCatcher />
         <InstallAppBanner />
         <BrokenImageGuard />
+        <TranslatorBoot />
         <Toaster position="top-center" reverseOrder={false} />
         {/* Vercel's analytics only exist on Vercel; on our server their scripts are 404s. */}
         {process.env.VERCEL && (

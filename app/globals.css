@@ -4,6 +4,23 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Brand: every blue on the site is the logo's blue family. Tailwind 4's blue-600
+   is the logo blue (#155DFC); indigo is mapped onto the same scale so older
+   indigo/purple-blue screens match the logo too. */
+@theme {
+  --color-indigo-50: var(--color-blue-50);
+  --color-indigo-100: var(--color-blue-100);
+  --color-indigo-200: var(--color-blue-200);
+  --color-indigo-300: var(--color-blue-300);
+  --color-indigo-400: var(--color-blue-400);
+  --color-indigo-500: var(--color-blue-500);
+  --color-indigo-600: var(--color-blue-600);
+  --color-indigo-700: var(--color-blue-700);
+  --color-indigo-800: var(--color-blue-800);
+  --color-indigo-900: var(--color-blue-900);
+  --color-indigo-950: var(--color-blue-950);
+}
+
 @layer base {
   :root {
     /* Base Background - Cloud White */
@@ -60,7 +77,7 @@
     --popover: #161b22;
     --popover-foreground: #c9d1d9;
 
-    --primary: #1f6feb;
+    --primary: #155DFC;
     --primary-foreground: #ffffff;
 
     --secondary: #21262d;
@@ -74,7 +91,7 @@
 
     --border: #30363d;
     --input: #21262d;
-    --ring: #1f6feb;
+    --ring: #155DFC;
   }
 }
 
@@ -335,4 +352,24 @@
 }
 body {
   overflow-wrap: break-word;
+}
+
+/* English / French (lib/translate.ts): Google's translator runs out of sight;
+   our EN | FR switch is the only control. Hide its banner, tooltips and
+   highlight, and stop it pushing the page down. */
+iframe.skiptranslate,
+.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+#google_translate_element {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+}
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
 }

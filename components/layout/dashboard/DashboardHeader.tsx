@@ -7,6 +7,7 @@ import { Menu, Search } from "lucide-react";
 import { NotificationDropdown } from "./NotificationDropdown";
 import { ProfileDropdown } from "./ProfileDropdown";
 import { FestiveLights, FestiveLogo } from "@/components/festive/Festive";
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 
 interface DashboardHeaderProps {
   user?: any;
@@ -94,6 +95,7 @@ export const DashboardHeader = ({ user, onMenuClick }: DashboardHeaderProps) => 
         </form>
 
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          <LanguageSwitcher />
           <NotificationDropdown />
           <ProfileDropdown user={user} />
         </div>

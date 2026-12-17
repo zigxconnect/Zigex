@@ -81,7 +81,7 @@ const generateEmailHTML = (params: {
           <!-- Status Badge -->
           <tr>
             <td style="padding: 24px 40px 0; text-align: center;">
-              <span style="display: inline-block; background-color: ${statusColor || '#3B82F6'}22; color: ${statusColor || '#3B82F6'}; padding: 8px 20px; border-radius: 50px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px;">
+              <span style="display: inline-block; background-color: ${statusColor || '#155DFC'}22; color: ${statusColor || '#155DFC'}; padding: 8px 20px; border-radius: 50px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px;">
                 ${statusBadge}
               </span>
             </td>
@@ -233,7 +233,7 @@ export const sendNewApplicationNotification = async (params: {
     ctaText: "Review Applications",
     ctaLink: `${ADMIN_APP_URL}/admin/applicants`,
     statusBadge: "New Application",
-    statusColor: "#3B82F6",
+    statusColor: "#155DFC",
     opportunityTitle: params.opportunityTitle,
     opportunityType: params.opportunityType,
     companyName: params.companyName
@@ -305,7 +305,7 @@ export const sendApplicationConfirmation = async (params: {
     opportunityType: params.opportunityType,
     companyName: params.companyName,
     statusBadge: params.isRSVP ? "CONFIRMED" : "UNDER REVIEW",
-    statusColor: params.isRSVP ? "#10B981" : "#3B82F6",
+    statusColor: params.isRSVP ? "#10B981" : "#155DFC",
     ctaText: "View My Applications",
     ctaLink: "https://zigexconnect.com/dashboard/applied-internships",
   });
@@ -545,10 +545,10 @@ export const sendBlogFeedbackEmail = async (params: {
           <!-- Post Info -->
           <tr>
             <td style="padding: 24px 40px 0;">
-              <div style="background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%); border-left: 4px solid #3b82f6; padding: 16px 20px; border-radius: 0 12px 12px 0;">
+              <div style="background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%); border-left: 4px solid #155DFC; padding: 16px 20px; border-radius: 0 12px 12px 0;">
                 <p style="margin: 0; color: #64748b; font-size: 10px; text-transform: uppercase; font-weight: 800; letter-spacing: 1.5px;">Article</p>
                 <p style="margin: 6px 0 0; color: #0f172a; font-size: 16px; font-weight: 700;">${params.postTitle}</p>
-                <a href="https://zigexconnect.com/dashboard/blog/${params.postSlug}" style="display: inline-block; margin-top: 10px; color: #3b82f6; font-size: 12px; font-weight: 600; text-decoration: none;">View Article →</a>
+                <a href="https://zigexconnect.com/dashboard/blog/${params.postSlug}" style="display: inline-block; margin-top: 10px; color: #155DFC; font-size: 12px; font-weight: 600; text-decoration: none;">View Article →</a>
               </div>
             </td>
           </tr>
@@ -561,7 +561,7 @@ export const sendBlogFeedbackEmail = async (params: {
                   <td style="padding: 16px;">
                     <p style="margin: 0 0 4px; color: #64748b; font-size: 10px; text-transform: uppercase; font-weight: 800; letter-spacing: 1px;">From</p>
                     <p style="margin: 0; color: #0f172a; font-size: 15px; font-weight: 700;">${params.senderName}</p>
-                    <p style="margin: 4px 0 0; color: #3b82f6; font-size: 13px;">${params.senderEmail}</p>
+                    <p style="margin: 4px 0 0; color: #155DFC; font-size: 13px;">${params.senderEmail}</p>
                   </td>
                   <td style="padding: 16px; text-align: right;">
                     <span style="display: inline-block; background: ${params.feedbackType === 'issue' ? '#fef2f2' :
@@ -959,7 +959,7 @@ export const sendTaskAssignmentEmail = async (params: {
       ctaText: "VIEW DASHBOARD",
       ctaLink: "https://zigexconnect.com/intern/workspace",
       statusBadge: priority?.toUpperCase() || "NEW TASK",
-      statusColor: priority === "high" ? "#EF4444" : "#3B82F6",
+      statusColor: priority === "high" ? "#EF4444" : "#155DFC",
       opportunityTitle: taskTitle,
       opportunityType: "Task Assignment",
       companyName: "Zigex"
@@ -999,7 +999,7 @@ export const sendReportSubmissionEmail = async (params: {
     ctaText: "Review Report",
     ctaLink: `${ADMIN_APP_URL}/supervisor`,
     statusBadge: "NEW SUBMISSION",
-    statusColor: "#3B82F6",
+    statusColor: "#155DFC",
     companyName: "Zigex"
   });
 

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { landingButton, landingContainer } from "@/components/sections/landing/landing-ui";
 import { FestiveLights, FestiveLogo } from "@/components/festive/Festive";
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 
 /**
  * The one header signed-out visitors see, on the landing page and on /feed,
@@ -66,6 +67,7 @@ export function SiteHeader() {
             </ul>
           </nav>
           <div className="flex items-center gap-2">
+            <LanguageSwitcher />
             <Link href="/sign-in" className={landingButton("ghost", "md")}>
               Sign in
             </Link>
@@ -75,6 +77,8 @@ export function SiteHeader() {
           </div>
         </div>
 
+        <div className="flex items-center gap-1 md:hidden">
+          <LanguageSwitcher />
         <button
           type="button"
           className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-xl text-[#0B1B3F] hover:bg-[#F3F7FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#155DFC] md:hidden"
@@ -85,6 +89,7 @@ export function SiteHeader() {
         >
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
+        </div>
       </div>
 
       {/* December only: lights strung along the bottom edge (hidden while the menu is open). */}

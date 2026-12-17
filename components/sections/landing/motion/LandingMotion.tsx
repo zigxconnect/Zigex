@@ -2,6 +2,7 @@
 
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger, SplitText } from "./gsap";
+import { currentLanguage } from "@/lib/translate";
 
 declare global {
   interface Window {
@@ -77,12 +78,17 @@ export function LandingMotion() {
     mm.add(MOTION_OK, () => {
       window.__lpMotion = true;
       const splits: SplitText[] = [];
+      // In French (lib/translate.ts) text is never split into letters or words:
+      // the translator can only translate whole sentences, so headings stay intact.
+      const translated = currentLanguage() === "fr";
 
       /* ---------- Hero intro ---------- */
       const title = document.querySelector<HTMLElement>("[data-hero-title]");
       const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
 
-      if (title) {
+      if (title && translated) {
+        gsap.fromTo(title, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 1, ease: "expo.out" });
+      } else if (title) {
         splits.push(
           SplitText.create(title, {
             type: "lines,chars",
@@ -126,7 +132,7 @@ export function LandingMotion() {
       }
 
       /* ---------- Section headlines: letters rise out of their lines ---------- */
-      gsap.utils.toArray<HTMLElement>("[data-split]").forEach((el) => {
+      if (!translated) gsap.utils.toArray<HTMLElement>("[data-split]").forEach((el) => {
         splits.push(
           SplitText.create(el, {
             type: "lines,chars",
@@ -188,7 +194,7 @@ export function LandingMotion() {
       });
 
       /* ---------- Mission: the statement lights up word by word as you scroll ---------- */
-      gsap.utils.toArray<HTMLElement>("[data-scrub-words]").forEach((el) => {
+      if (!translated) gsap.utils.toArray<HTMLElement>("[data-scrub-words]").forEach((el) => {
         splits.push(
           SplitText.create(el, {
             type: "words",
